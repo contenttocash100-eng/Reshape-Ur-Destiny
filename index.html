@@ -1,5 +1,4 @@
- ```html
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -17,117 +16,214 @@
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #eef4fb;
+      background: linear-gradient(180deg, #f1f5f9 0%, #e8eff8 100%);
       color: #0f172a;
       margin: 0;
       padding: 0;
       overflow-x: hidden;
+      min-height: 100vh;
     }
     .rd-card {
       background: #ffffff;
       border: 1px solid #dbe6f4;
-      border-radius: 1.15rem;
-      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.05);
+      border-radius: 1.25rem;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
     }
     .rd-parchment {
       background: #f7f1d9;
       border: 1px solid #e6dcb6;
       box-shadow: 0 20px 50px rgba(15, 23, 42, 0.38);
     }
+
+    /* Soft Pastel Multi-Tone 3D Study Slot Cards */
+    .slot-card-0 {
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #e0e7ff 100%);
+      border: 1.5px solid #bae6fd;
+      box-shadow: 0 5px 0 #7dd3fc, 0 8px 18px rgba(14, 165, 233, 0.12);
+    }
+    .slot-card-1 {
+      background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 50%, #fae8ff 100%);
+      border: 1.5px solid #ddd6fe;
+      box-shadow: 0 5px 0 #c4b5fd, 0 8px 18px rgba(139, 92, 246, 0.12);
+    }
+    .slot-card-2 {
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 50%, #e0f2fe 100%);
+      border: 1.5px solid #a7f3d0;
+      box-shadow: 0 5px 0 #6ee7b7, 0 8px 18px rgba(16, 185, 129, 0.12);
+    }
+    .slot-card-3 {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 50%, #ffedd5 100%);
+      border: 1.5px solid #fde68a;
+      box-shadow: 0 5px 0 #fcd34d, 0 8px 18px rgba(245, 158, 11, 0.12);
+    }
+    .slot-card-3d {
+      border-radius: 1.25rem;
+      transition: transform 0.15s ease;
+    }
+
+    /* Tactile 3D Score Buttons */
     .score-btn {
       width: 100%;
       aspect-ratio: 1 / 1;
       max-height: 36px;
-      border-radius: 0.55rem;
-      font-size: 0.78rem;
-      font-weight: 700;
-      background: #f4f8fd;
-      border: 1px solid #dbe6f4;
-      color: #334155;
-      cursor: pointer;
-      transition: all 0.12s ease;
-    }
-    .score-btn:hover { background: #e0ecfc; border-color: #93c5fd; }
-    .score-btn.active {
-      background: #2563eb;
-      border-color: #1d4ed8;
-      color: #ffffff;
-      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
-    }
-    .battle-btn {
-      flex: 1;
-      padding: 0.45rem 0.25rem;
-      border-radius: 0.65rem;
+      border-radius: 0.6rem;
       font-size: 0.78rem;
       font-weight: 800;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 3px 0 #cbd5e1;
+      color: #334155;
       cursor: pointer;
-      transition: all 0.12s ease;
-      border: 1px solid transparent;
+      transition: all 0.1s ease;
     }
-    .battle-btn.mom {
-      background: #ecfdf5;
-      color: #047857;
-      border-color: #a7f3d0;
-    }
-    .battle-btn.mom.active {
-      background: #059669;
+    .score-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #cbd5e1; }
+    .score-btn.active {
+      background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
+      border-color: #1e40af;
+      box-shadow: 0 3px 0 #1e3a8a;
       color: #ffffff;
-      border-color: #047857;
-      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.3);
     }
-    .battle-btn.maya {
+
+    /* Unified Battle Bar (-4 to 0 to +4) */
+    .battle-unified-btn {
+      flex: 1;
+      padding: 0.6rem 0.15rem;
+      border-radius: 0.65rem;
+      font-size: 0.78rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.1s ease;
+      border: 1px solid transparent;
+      min-width: 0;
+    }
+    .battle-unified-btn.maya {
       background: #fef2f2;
       color: #b91c1c;
       border-color: #fecaca;
+      box-shadow: 0 3px 0 #fca5a5;
     }
-    .battle-btn.maya.active {
-      background: #dc2626;
+    .battle-unified-btn.maya:active { transform: translateY(2px); box-shadow: 0 1px 0 #fca5a5; }
+    .battle-unified-btn.maya.active {
+      background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
       color: #ffffff;
-      border-color: #b91c1c;
-      box-shadow: 0 2px 8px rgba(220, 38, 38, 0.3);
+      border-color: #991b1b;
+      box-shadow: 0 3px 0 #7f1d1d;
     }
+    .battle-unified-btn.neutral {
+      background: #f1f5f9;
+      color: #475569;
+      border-color: #cbd5e1;
+      box-shadow: 0 3px 0 #cbd5e1;
+    }
+    .battle-unified-btn.neutral:active { transform: translateY(2px); box-shadow: 0 1px 0 #cbd5e1; }
+    .battle-unified-btn.neutral.active {
+      background: #334155;
+      color: #ffffff;
+      border-color: #1e293b;
+      box-shadow: 0 3px 0 #0f172a;
+    }
+    .battle-unified-btn.mom {
+      background: #ecfdf5;
+      color: #047857;
+      border-color: #a7f3d0;
+      box-shadow: 0 3px 0 #6ee7b7;
+    }
+    .battle-unified-btn.mom:active { transform: translateY(2px); box-shadow: 0 1px 0 #6ee7b7; }
+    .battle-unified-btn.mom.active {
+      background: linear-gradient(180deg, #10b981 0%, #047857 100%);
+      color: #ffffff;
+      border-color: #065f46;
+      box-shadow: 0 3px 0 #064e3b;
+    }
+
+    /* Animated 3D Tug-of-War Clash Bar */
+    @keyframes clashPulse {
+      0%, 100% { box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.9), 0 0 14px 4px rgba(251, 191, 36, 0.8); }
+      50% { box-shadow: 0 0 14px 4px rgba(255, 255, 255, 1), 0 0 22px 6px rgba(245, 158, 11, 1); }
+    }
+    .tug-clash-spark {
+      width: 6px;
+      height: 100%;
+      background: #ffffff;
+      z-index: 10;
+      animation: clashPulse 1.1s infinite ease-in-out;
+      flex-shrink: 0;
+    }
+
+    /* Floating Emoji Popup */
+    @keyframes emojiFloat {
+      0% { opacity: 0; transform: translate(-50%, 10px) scale(0.5); }
+      20% { opacity: 1; transform: translate(-50%, -18px) scale(1.25); }
+      80% { opacity: 1; transform: translate(-50%, -50px) scale(1.1); }
+      100% { opacity: 0; transform: translate(-50%, -80px) scale(0.8); }
+    }
+    .emoji-popup {
+      position: fixed;
+      left: 50%;
+      top: 42%;
+      font-size: 3.6rem;
+      pointer-events: none;
+      z-index: 90;
+      animation: emojiFloat 1.1s ease-out forwards;
+      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.2));
+    }
+
+    /* Dual-Tone Battle Arena Card (Light Red -> Pale Yellow -> Light Green) */
+    .battle-arena-dual {
+      background: linear-gradient(90deg, #fef2f2 0%, #fefce8 50%, #ecfdf5 100%);
+      border: 1.5px solid #fde68a;
+      box-shadow: 0 5px 0 #fcd34d, 0 10px 22px rgba(245, 158, 11, 0.14);
+    }
+
     .chip-btn {
-      padding: 0.34rem 0.72rem;
+      padding: 0.36rem 0.78rem;
       border-radius: 999px;
       font-size: 0.7rem;
       font-weight: 700;
-      background: #f4f8fd;
-      border: 1px solid #dbe6f4;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 2px 0 #cbd5e1;
       color: #475569;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.12s ease;
+      transition: all 0.1s ease;
     }
+    .chip-btn:active { transform: translateY(1px); box-shadow: none; }
     .chip-btn.active {
       background: #2563eb;
       border-color: #1d4ed8;
+      box-shadow: 0 2px 0 #1e3a8a;
       color: #ffffff;
     }
     .chip-btn.penalty.active {
       background: #dc2626;
       border-color: #b91c1c;
+      box-shadow: 0 2px 0 #7f1d1d;
       color: #ffffff;
     }
+
+    /* Light Pastel Colorful Bottom Nav Buttons */
     .nav-btn {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
+      gap: 3px;
       padding: 0.45rem 0.25rem;
-      border-radius: 0.85rem;
+      border-radius: 0.9rem;
       font-size: 0.68rem;
-      font-weight: 700;
+      font-weight: 800;
       color: #64748b;
       cursor: pointer;
       transition: all 0.15s ease;
     }
-    .nav-btn.active {
-      background: #e8f1fd;
-      color: #2563eb;
-    }
+    .nav-btn[data-nav="today"].active { background: #e0f2fe; color: #0284c7; }
+    .nav-btn[data-nav="index"].active { background: #dcfce7; color: #16a34a; }
+    .nav-btn[data-nav="quotes"].active { background: #fef3c7; color: #d97706; }
+    .nav-btn[data-nav="history"].active { background: #f3e8ff; color: #7c3aed; }
+
     .tf-btn {
-      padding: 0.32rem 0.55rem;
+      padding: 0.34rem 0.58rem;
       border-radius: 0.6rem;
       font-size: 0.68rem;
       font-weight: 800;
@@ -135,6 +231,7 @@
       background: #f1f6fc;
       border: 1px solid #dbe6f4;
       cursor: pointer;
+      transition: all 0.12s ease;
     }
     .tf-btn.active {
       background: #0f172a;
@@ -170,27 +267,27 @@
     }
     .hidden { display: none !important; }
 
+    /* Upgraded Quotes Cards */
+    .quote-card-grad {
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid #e2e8f0;
+      border-radius: 1.15rem;
+      box-shadow: 0 3px 0 #e2e8f0, 0 6px 14px rgba(15, 23, 42, 0.04);
+      transition: transform 0.15s ease;
+    }
+    .quote-card-grad:hover { transform: translateY(-2px); }
+
     /* Daily Resolve Card Styles */
     .resolve-card {
       position: relative;
       padding: 1.5rem 1.25rem;
       border: 1px solid rgba(255,255,255,0.12);
       border-radius: 1.35rem;
-      background: linear-gradient(145deg, #1d2f48, #0f1929);
-      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.35), inset 0 1px 0 rgba(255,255,255,0.08);
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.3), inset 0 1px 0 rgba(255,255,255,0.08);
       text-align: center;
       color: #f4f7fb;
       overflow: hidden;
-    }
-    .resolve-card::before {
-      content: "“";
-      position: absolute;
-      top: -38px;
-      left: 14px;
-      font-family: Georgia, serif;
-      font-size: 160px;
-      color: rgba(245, 198, 106, 0.08);
-      pointer-events: none;
     }
     .resolve-quote {
       position: relative;
@@ -219,11 +316,22 @@
       font-weight: 700;
       font-size: 0.75rem;
       color: #eaf0f8;
-      background: linear-gradient(180deg, #2a405d, #1b2b42);
-      box-shadow: 0 4px 0 #0a1422;
+      background: linear-gradient(180deg, #334155, #1e293b);
+      box-shadow: 0 4px 0 #0f172a;
       cursor: pointer;
     }
-    .resolve-btn-sec:active { transform: translateY(3px); box-shadow: 0 1px 0 #0a1422; }
+    .resolve-btn-sec:active { transform: translateY(3px); box-shadow: 0 1px 0 #0f172a; }
+
+    /* Tactile Action Buttons */
+    .action-btn {
+      border-radius: 0.85rem;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 0.65rem 0.75rem;
+      cursor: pointer;
+      transition: all 0.1s ease;
+    }
+    .action-btn:active { transform: translateY(2px); }
 
     ::-webkit-scrollbar { width: 5px; height: 5px; }
     ::-webkit-scrollbar-track { background: transparent; }
@@ -233,10 +341,10 @@
 <body class="pb-24">
 
   <!-- ==================== STICKY HEADER ==================== -->
-  <header class="sticky top-0 z-40 bg-[#eef4fb]/95 backdrop-blur-md border-b border-[#dbe6f4]">
+  <header class="sticky top-0 z-40 bg-[#f1f5f9]/95 backdrop-blur-md border-b border-[#cbd5e1]/80">
     <div class="max-w-2xl mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-[#2563eb] text-white font-black text-sm flex items-center justify-center shadow-sm shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#3b82f6] to-[#1d4ed8] text-white font-black text-sm flex items-center justify-center shadow-sm shrink-0">
           RD
         </div>
         <div class="min-w-0">
@@ -246,7 +354,7 @@
           </p>
         </div>
       </div>
-      <div id="headerIdxBadge" class="px-3 py-1.5 rounded-full bg-white border border-[#dbe6f4] text-xs font-black text-[#2563eb] shadow-sm shrink-0">IDX 1,000</div>
+      <div id="headerIdxBadge" class="px-3 py-1.5 rounded-full bg-white border border-[#cbd5e1] text-xs font-black text-[#2563eb] shadow-sm shrink-0">IDX 1,000</div>
     </div>
   </header>
 
@@ -255,156 +363,185 @@
 
     <!-- ==================== TAB 1: TODAY ==================== -->
     <section id="tab-today" class="space-y-3.5">
-      <div class="rd-card p-4 bg-gradient-to-br from-[#2563eb] to-[#1d4ed8] text-white border-0 shadow-md">
-        <div class="flex items-center justify-between gap-2 mb-1.5">
+      <!-- Banner Quote -->
+      <div class="rd-card p-3.5 bg-gradient-to-br from-[#2563eb] to-[#4f46e5] text-white border-0 shadow-md">
+        <div class="flex items-center justify-between gap-2 mb-1">
           <span class="text-[10px] font-extrabold uppercase tracking-wider text-blue-100">Daily Warrior Command</span>
           <button id="bannerNextQuoteBtn" type="button" class="px-2.5 py-0.5 rounded-full bg-white/20 hover:bg-white/30 text-[10px] font-bold text-white cursor-pointer">
             Next →
           </button>
         </div>
         <p id="bannerQuoteText" class="text-xs sm:text-sm font-bold leading-relaxed"></p>
-        <div id="bannerQuoteAuthor" class="text-[10px] font-semibold text-blue-100 mt-1.5"></div>
+        <div id="bannerQuoteAuthor" class="text-[10px] font-semibold text-blue-100 mt-1"></div>
       </div>
 
-      <div class="rd-card p-3 flex items-center justify-between gap-2 flex-wrap">
-        <div class="flex items-center gap-2">
-          <span id="rankBadge" class="px-2.5 py-1 rounded-lg bg-[#e8f1fd] text-[#2563eb] text-[11px] font-extrabold">Beginner</span>
-          <span class="text-[11px] font-semibold text-[#475569]">
-            Streak: <strong id="streakCount" class="text-[#0f172a]">0d</strong>
-          </span>
-        </div>
-        <div class="flex items-center gap-1.5 text-[11px] font-bold text-[#2563eb]">
-          <span>🛡</span>
-          <span id="shieldCount">0 Shields</span>
-          <span class="text-[10px] font-medium text-[#64748b]">(per 7 clean days)</span>
+      <!-- Compact Single-Line Status Pill (Rank • Streak • Shields) -->
+      <div class="flex items-center justify-center">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-[#cbd5e1] shadow-sm text-[11px] font-extrabold">
+          <span id="rankBadge" class="text-[#2563eb]">Beginner</span>
+          <span class="text-slate-300">•</span>
+          <span class="text-[#334155]">🔥 <span id="streakCount">0d</span></span>
+          <span class="text-slate-300">•</span>
+          <span class="text-[#059669]">🛡 <span id="shieldCount">0</span></span>
         </div>
       </div>
 
-      <div class="rd-card p-2.5 flex items-center justify-between gap-2">
-        <button id="prevDayBtn" type="button" class="px-3 py-2 rounded-xl bg-[#f4f8fd] hover:bg-[#e8f1fd] border border-[#dbe6f4] text-xs font-extrabold text-[#0f172a] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer" disabled>
+      <!-- Date Selector -->
+      <div class="rd-card p-2.5 flex items-center justify-between gap-2 border-indigo-200 bg-gradient-to-r from-indigo-50/60 via-white to-indigo-50/60 shadow-[0_3px_0_#c7d2fe]">
+        <button id="prevDayBtn" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-indigo-50 border border-indigo-200 text-xs font-extrabold text-[#0f172a] shadow-[0_2px_0_#c7d2fe] active:translate-y-0.5 disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer" disabled>
           ← Prev
         </button>
         <div class="text-center min-w-0">
           <div id="selectedDateLabel" class="text-sm font-extrabold text-[#0f172a]">19 Dec 2026</div>
           <div id="selectedDateSub" class="text-[10px] font-bold text-[#2563eb]">Start Day • 0/4 Logged</div>
         </div>
-        <button id="nextDayBtn" type="button" class="px-3 py-2 rounded-xl bg-[#f4f8fd] hover:bg-[#e8f1fd] border border-[#dbe6f4] text-xs font-extrabold text-[#0f172a] cursor-pointer">
+        <button id="nextDayBtn" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-indigo-50 border border-indigo-200 text-xs font-extrabold text-[#0f172a] shadow-[0_2px_0_#c7d2fe] active:translate-y-0.5 cursor-pointer">
           Next →
         </button>
       </div>
 
-      <!-- COMPACT MAYA VS MOM BATTLE ARENA -->
-      <div class="rd-card p-3.5 space-y-2.5 border-[#fcd34d]/60 bg-gradient-to-br from-white/95 to-[#fffbeb]/90">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <div class="text-[10px] font-black uppercase tracking-wider text-amber-700">⚔️ Daily Battle Arena</div>
-            <div class="text-xs font-extrabold text-[#0f172a]">Mom Aura vs. Maya Shadow</div>
-          </div>
-          <span id="todayBattleBadge" class="px-2.5 py-0.5 rounded-full bg-[#f1f5f9] text-[#475569] text-[10px] font-extrabold">Not Rated</span>
-        </div>
-        <div class="grid grid-cols-2 gap-2.5">
-          <div class="space-y-1">
-            <div class="text-[10px] font-extrabold text-emerald-700">🌿 Mom Won (+1 to +4)</div>
-            <div class="flex gap-1" id="momBattleBtns">
-              <button type="button" data-battle-side="mom" data-battle-val="1" class="battle-btn mom">1</button>
-              <button type="button" data-battle-side="mom" data-battle-val="2" class="battle-btn mom">2</button>
-              <button type="button" data-battle-side="mom" data-battle-val="3" class="battle-btn mom">3</button>
-              <button type="button" data-battle-side="mom" data-battle-val="4" class="battle-btn mom">4</button>
-            </div>
-          </div>
-          <div class="space-y-1">
-            <div class="text-[10px] font-extrabold text-red-700">🔥 Maya Won (+1 to +4)</div>
-            <div class="flex gap-1" id="mayaBattleBtns">
-              <button type="button" data-battle-side="maya" data-battle-val="1" class="battle-btn maya">1</button>
-              <button type="button" data-battle-side="maya" data-battle-val="2" class="battle-btn maya">2</button>
-              <button type="button" data-battle-side="maya" data-battle-val="3" class="battle-btn maya">3</button>
-              <button type="button" data-battle-side="maya" data-battle-val="4" class="battle-btn maya">4</button>
-            </div>
-          </div>
-        </div>
-        <div class="text-[10px] font-semibold text-[#64748b] text-center">
-          Missed past days automatically award <strong class="text-[#dc2626]">Maya +10</strong>!
-        </div>
-      </div>
-
+      <!-- Day Summary KPIs (3D Pastel) -->
       <div class="grid grid-cols-3 gap-2">
-        <div class="rd-card p-2.5 text-center">
-          <div class="text-[10px] font-bold text-[#64748b] uppercase">Raw Score</div>
+        <div class="rounded-2xl p-2.5 text-center bg-gradient-to-br from-sky-50 to-indigo-50 border border-sky-200 shadow-[0_3px_0_#bae6fd]">
+          <div class="text-[10px] font-bold text-sky-700 uppercase">Raw Score</div>
           <div id="dayRawScore" class="text-base font-black text-[#0f172a]">0/40</div>
         </div>
-        <div class="rd-card p-2.5 text-center">
-          <div class="text-[10px] font-bold text-[#64748b] uppercase">Penalties</div>
+        <div class="rounded-2xl p-2.5 text-center bg-gradient-to-br from-rose-50 to-red-50 border border-rose-200 shadow-[0_3px_0_#fecdd3]">
+          <div class="text-[10px] font-bold text-rose-700 uppercase">Penalties</div>
           <div id="dayPenaltyScore" class="text-base font-black text-[#dc2626]">0</div>
         </div>
-        <div class="rd-card p-2.5 text-center">
-          <div class="text-[10px] font-bold text-[#64748b] uppercase">Day Net</div>
-          <div id="dayNetScore" class="text-base font-black text-[#2563eb]">0</div>
+        <div class="rounded-2xl p-2.5 text-center bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-200 shadow-[0_3px_0_#a7f3d0]">
+          <div class="text-[10px] font-bold text-emerald-700 uppercase">Day Net</div>
+          <div id="dayNetScore" class="text-base font-black text-[#059669]">0</div>
         </div>
       </div>
 
-      <div id="slotsContainer" class="space-y-3"></div>
+      <!-- 4x 3D Colorful Pastel Animated Study Slots -->
+      <div id="slotsContainer" class="space-y-3.5"></div>
+
+      <!-- ==================== DUAL-TONE TUG-OF-WAR BATTLE ARENA (BOTTOM) ==================== -->
+      <div class="rd-card battle-arena-dual p-3.5 space-y-3">
+        <!-- Row 1: Larger Maya & Mom Photos + Animated Tug-of-War Bar (7-day rolling, no label) -->
+        <div class="flex items-center gap-3">
+          <!-- Maya Photo (LEFT) -->
+          <label class="cursor-pointer shrink-0 flex flex-col items-center gap-1" title="Upload Maya Pic">
+            <div id="mayaPicPreview" class="w-12 h-12 rounded-2xl bg-red-100 border-2 border-red-400 flex items-center justify-center text-red-700 font-black text-sm overflow-hidden shadow-md">
+              🔥
+            </div>
+            <span class="text-[9px] font-extrabold text-red-700 uppercase">Maya</span>
+            <input id="mayaPicInput" type="file" accept="image/*" class="hidden">
+          </label>
+
+          <!-- Center Tug-of-War Bar -->
+          <div class="flex-1 space-y-1.5 min-w-0">
+            <div class="flex items-center justify-between text-[10px] font-black">
+              <span id="arenaMayaPct" class="text-red-700">50%</span>
+              <span id="todayBattleBadge" class="px-2 py-0.5 rounded-full bg-white/90 text-slate-600 text-[9px] font-black border border-slate-200">0 (Neutral)</span>
+              <span id="arenaMomPct" class="text-emerald-700">50%</span>
+            </div>
+            <div class="w-full h-5 rounded-full overflow-hidden flex bg-slate-200 border border-slate-300 shadow-inner">
+              <div id="arenaMayaBar" class="h-full bg-gradient-to-r from-red-700 via-red-500 to-rose-400 transition-all duration-300" style="width:50%"></div>
+              <div class="tug-clash-spark"></div>
+              <div id="arenaMomBar" class="h-full bg-gradient-to-r from-emerald-400 via-emerald-500 to-teal-700 transition-all duration-300" style="width:50%"></div>
+            </div>
+          </div>
+
+          <!-- Mom Photo (RIGHT) -->
+          <label class="cursor-pointer shrink-0 flex flex-col items-center gap-1" title="Upload Mom Pic">
+            <div id="momPicPreview" class="w-12 h-12 rounded-2xl bg-emerald-100 border-2 border-emerald-400 flex items-center justify-center text-emerald-700 font-black text-sm overflow-hidden shadow-md">
+              🌿
+            </div>
+            <span class="text-[9px] font-extrabold text-emerald-700 uppercase">Mom</span>
+            <input id="momPicInput" type="file" accept="image/*" class="hidden">
+          </label>
+        </div>
+
+        <!-- Row 2: Single Unified Wider Horizontal Bar (-4 to 0 to +4) -->
+        <div class="flex items-center gap-1.5 pt-0.5" id="unifiedBattleBtns">
+          <button type="button" data-bval="-4" class="battle-unified-btn maya">-4</button>
+          <button type="button" data-bval="-3" class="battle-unified-btn maya">-3</button>
+          <button type="button" data-bval="-2" class="battle-unified-btn maya">-2</button>
+          <button type="button" data-bval="-1" class="battle-unified-btn maya">-1</button>
+          <button type="button" data-bval="0" class="battle-unified-btn neutral">0</button>
+          <button type="button" data-bval="1" class="battle-unified-btn mom">+1</button>
+          <button type="button" data-bval="2" class="battle-unified-btn mom">+2</button>
+          <button type="button" data-bval="3" class="battle-unified-btn mom">+3</button>
+          <button type="button" data-bval="4" class="battle-unified-btn mom">+4</button>
+        </div>
+      </div>
     </section>
 
     <!-- ==================== TAB 2: INDEX ==================== -->
     <section id="tab-index" class="space-y-3.5 hidden">
-      <div class="rd-card p-4 space-y-3">
+      <div class="rd-card p-4 space-y-3 bg-gradient-to-br from-white via-indigo-50/40 to-sky-50/40 border-indigo-200 shadow-[0_4px_0_#c7d2fe]">
         <div class="flex items-start justify-between gap-2">
           <div>
             <div class="flex items-center gap-2">
-              <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#64748b]">Reshape ur Destiny</span>
-              <span class="px-2 py-0.5 rounded bg-[#f1f6fc] border border-[#dbe6f4] text-[9px] font-extrabold text-[#475569]">BASE 1000</span>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-700">Reshape ur Destiny</span>
+              <span class="px-2 py-0.5 rounded bg-indigo-100 border border-indigo-200 text-[9px] font-extrabold text-indigo-700">BASE 1000</span>
             </div>
             <div class="flex items-baseline gap-2 mt-1">
               <span id="statIndexValue" class="text-3xl font-black text-[#0f172a]">1,000</span>
               <span id="statIndexDelta" class="text-xs font-extrabold text-[#2563eb]">0 (0.00%)</span>
             </div>
           </div>
-          <span id="statTrendPill" class="px-2.5 py-1 rounded-full bg-[#e8f1fd] text-[#2563eb] text-[10px] font-black uppercase tracking-wider">BULLISH</span>
+          <span id="statTrendPill" class="px-2.5 py-1 rounded-full bg-blue-100 text-blue-700 text-[10px] font-black uppercase tracking-wider">BULLISH</span>
         </div>
 
-        <div class="grid grid-cols-4 gap-2 pt-2 border-t border-[#e8f0fa]">
-          <div class="text-center">
-            <div class="text-[10px] font-bold text-[#64748b]">Best (ATH)</div>
-            <div id="statATH" class="text-xs sm:text-sm font-black text-[#2563eb]">1,000</div>
+        <div class="grid grid-cols-4 gap-2 pt-2 border-t border-indigo-100">
+          <div class="rounded-xl p-2 text-center bg-gradient-to-br from-blue-50 to-sky-50 border border-blue-200 shadow-[0_2px_0_#bfdbfe]">
+            <div class="text-[9px] font-bold text-blue-700">Best (ATH)</div>
+            <div id="statATH" class="text-xs sm:text-sm font-black text-blue-700">1,000</div>
           </div>
-          <div class="text-center">
-            <div class="text-[10px] font-bold text-[#64748b]">Lowest (ATL)</div>
-            <div id="statATL" class="text-xs sm:text-sm font-black text-[#dc2626]">1,000</div>
+          <div class="rounded-xl p-2 text-center bg-gradient-to-br from-rose-50 to-red-50 border border-rose-200 shadow-[0_2px_0_#fecdd3]">
+            <div class="text-[9px] font-bold text-rose-700">Lowest (ATL)</div>
+            <div id="statATL" class="text-xs sm:text-sm font-black text-rose-700">1,000</div>
           </div>
-          <div class="text-center">
-            <div class="text-[10px] font-bold text-[#64748b]">Max Drop</div>
-            <div id="statMaxDD" class="text-xs sm:text-sm font-black text-[#dc2626]">-0</div>
+          <div class="rounded-xl p-2 text-center bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 shadow-[0_2px_0_#fde68a]">
+            <div class="text-[9px] font-bold text-amber-700">Max Drop</div>
+            <div id="statMaxDD" class="text-xs sm:text-sm font-black text-amber-700">-0</div>
           </div>
-          <div class="text-center">
-            <div class="text-[10px] font-bold text-[#64748b]">7-Day Avg</div>
-            <div id="stat7DMA" class="text-xs sm:text-sm font-black text-[#0f172a]">1,000</div>
+          <div class="rounded-xl p-2 text-center bg-gradient-to-br from-violet-50 to-purple-50 border border-violet-200 shadow-[0_2px_0_#ddd6fe]">
+            <div class="text-[9px] font-bold text-violet-700">7-Day Avg</div>
+            <div id="stat7DMA" class="text-xs sm:text-sm font-black text-violet-700">1,000</div>
           </div>
         </div>
       </div>
 
-      <!-- EMOTIONAL REALITY MATRIX (MOM AURA vs MAYA SHADOW) -->
-      <div class="rd-card p-3.5 space-y-3">
+      <!-- CUMULATIVE 2-LINE MOM AURA vs MAYA SHADOW CHART WITH TIMEFRAMES -->
+      <div class="rd-card p-3.5 space-y-3 border-emerald-200/80 shadow-[0_4px_0_#bbf7d0]">
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <div>
             <h2 class="text-xs sm:text-sm font-extrabold text-[#0f172a]">Mom Aura vs. Maya Shadow</h2>
-            <p class="text-[10px] font-semibold text-[#64748b]">7-Day Rolling Momentum + Lifetime Battle Curve</p>
+            <p class="text-[10px] font-semibold text-[#64748b]">Cumulative Long-Term War Curve</p>
           </div>
-          <span id="battleNetBadge" class="px-2.5 py-1 rounded-full bg-[#f1f5f9] text-[#0f172a] text-[10px] font-black">Net: 0 • 0d</span>
+          <span id="battleNetBadge" class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-black">Net: 0 • 0d</span>
         </div>
 
-        <!-- 7-Day Momentum Bar (with 6-point Gravity Floor) -->
+        <!-- Battle Chart Timeframe Buttons (1M, 3M, 6M, 1Y, 2Y, ALL) -->
+        <div class="flex items-center gap-1 overflow-x-auto pb-0.5">
+          <button type="button" data-btf="1M" class="tf-btn">1M</button>
+          <button type="button" data-btf="3M" class="tf-btn">3M</button>
+          <button type="button" data-btf="6M" class="tf-btn">6M</button>
+          <button type="button" data-btf="1Y" class="tf-btn">1Y</button>
+          <button type="button" data-btf="2Y" class="tf-btn">2Y</button>
+          <button type="button" data-btf="ALL" class="tf-btn active">ALL</button>
+        </div>
+
+        <!-- Momentum Bar (Clamped 15% - 85%) -->
         <div class="space-y-1">
           <div class="flex justify-between text-[10px] font-extrabold">
-            <span id="momPctLabel" class="text-emerald-700">Mom Aura 50%</span>
             <span id="mayaPctLabel" class="text-red-700">Maya Shadow 50%</span>
+            <span id="momPctLabel" class="text-emerald-700">Mom Aura 50%</span>
           </div>
           <div class="w-full h-3.5 rounded-full overflow-hidden flex bg-slate-200 shadow-inner">
-            <div id="momBarFill" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-300" style="width:50%"></div>
-            <div id="mayaBarFill" class="h-full bg-gradient-to-r from-rose-500 to-red-600 transition-all duration-300" style="width:50%"></div>
+            <div id="mayaBarFill" class="h-full bg-gradient-to-r from-red-600 to-rose-400 transition-all duration-300" style="width:50%"></div>
+            <div class="tug-clash-spark"></div>
+            <div id="momBarFill" class="h-full bg-gradient-to-r from-emerald-400 to-teal-600 transition-all duration-300" style="width:50%"></div>
           </div>
         </div>
 
-        <div class="relative w-full h-52 sm:h-60">
+        <div class="relative w-full h-56 sm:h-64">
           <canvas id="emotionalMatrixChart"></canvas>
         </div>
       </div>
@@ -438,12 +575,12 @@
         </div>
 
         <div id="forecastSummaryGrid" class="grid grid-cols-2 gap-2.5 pt-1">
-          <div class="p-3 rounded-xl bg-[#fff8eb] border border-[#fde68a]">
+          <div class="p-3 rounded-xl bg-gradient-to-br from-amber-50 to-yellow-50 border border-amber-200 shadow-[0_3px_0_#fde68a]">
             <div class="text-[10px] font-bold text-amber-800">In 2 Yrs (Current Pace)</div>
             <div id="projCurrentVal" class="text-lg font-black text-amber-700 mt-0.5">1,000</div>
             <div id="projCurrentPace" class="text-[10px] font-semibold text-amber-800">Pace: +0.0/day</div>
           </div>
-          <div class="p-3 rounded-xl bg-[#eef5ff] border border-[#bfdbfe]">
+          <div class="p-3 rounded-xl bg-gradient-to-br from-sky-50 to-indigo-50 border border-sky-200 shadow-[0_3px_0_#bae6fd]">
             <div class="text-[10px] font-bold text-[#1d4ed8]">In 2 Yrs (8/10 Target)</div>
             <div id="projTargetVal" class="text-lg font-black text-[#2563eb] mt-0.5">24,360</div>
             <div class="text-[10px] font-semibold text-[#1e40af]">Target: +32/day (fixed)</div>
@@ -467,7 +604,6 @@
 
     <!-- ==================== TAB 3: QUOTES ==================== -->
     <section id="tab-quotes" class="space-y-3.5 hidden">
-      <!-- DAILY RESOLVE 249 QUOTES CARD -->
       <div class="resolve-card space-y-3">
         <div class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-[#f5c66a]">Discipline · Courage · Consistency</div>
         <div class="text-base font-black text-white">Daily Resolve</div>
@@ -502,7 +638,7 @@
         <div class="flex gap-2 pt-2 border-t border-[#e8f0fa]">
           <input id="customQuoteInput" type="text" placeholder="Add your own quote..." class="flex-1 rounded-xl bg-[#f4f8fd] border border-[#dbe6f4] px-3 py-2 text-xs text-[#0f172a] outline-none focus:border-[#2563eb]">
           <input id="customAuthorInput" type="text" placeholder="Author" class="w-24 rounded-xl bg-[#f4f8fd] border border-[#dbe6f4] px-2.5 py-2 text-xs text-[#0f172a] outline-none focus:border-[#2563eb]">
-          <button id="addQuoteBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-extrabold cursor-pointer shrink-0">Add</button>
+          <button id="addQuoteBtn" type="button" class="action-btn bg-[#2563eb] hover:bg-[#1d4ed8] text-white shadow-[0_3px_0_#1e3a8a] shrink-0">Add</button>
         </div>
       </div>
 
@@ -516,24 +652,23 @@
           <h3 class="text-sm font-extrabold text-[#0f172a]">Data Management</h3>
           <span class="text-[10px] font-bold text-[#2563eb]">Auto-Copy Backup Enabled</span>
         </div>
-        <div class="grid grid-cols-2 gap-2">
-          <button id="loadDemoBtn" type="button" class="px-3 py-2.5 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-extrabold cursor-pointer">
-            Load Demo Data (30 Days)
+        <div class="grid grid-cols-2 gap-2.5">
+          <button id="loadDemoBtn" type="button" class="action-btn bg-[#2563eb] hover:bg-[#1d4ed8] text-white shadow-[0_3px_0_#1e3a8a]">
+            Load Demo Data (30d)
           </button>
-          <button id="loadDemo2YBtn" type="button" class="px-3 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">
-            Load Demo Data (2 Years)
+          <button id="loadDemo2YBtn" type="button" class="action-btn bg-emerald-600 hover:bg-emerald-700 text-white shadow-[0_3px_0_#065f46]">
+            Load Demo Data (2Y)
           </button>
-          <button id="exportJsonBtn" type="button" class="px-3 py-2.5 rounded-xl bg-[#f4f8fd] hover:bg-[#e8f1fd] border border-[#dbe6f4] text-[#0f172a] text-xs font-extrabold cursor-pointer">
+          <button id="exportJsonBtn" type="button" class="action-btn bg-white hover:bg-slate-50 border border-[#cbd5e1] text-[#0f172a] shadow-[0_3px_0_#cbd5e1]">
             Export + Copy JSON
           </button>
-          <label class="px-3 py-2.5 rounded-xl bg-[#f4f8fd] hover:bg-[#e8f1fd] border border-[#dbe6f4] text-[#0f172a] text-xs font-extrabold cursor-pointer text-center">
-            Import JSON File
-            <input id="importJsonInput" type="file" accept="application/json,.json,text/plain" class="hidden">
-          </label>
-          <button id="openPasteJsonBtn" type="button" class="px-3 py-2.5 rounded-xl bg-[#e8f1fd] hover:bg-[#dbeafe] border border-[#bfdbfe] text-[#1d4ed8] text-xs font-extrabold cursor-pointer">
+          <button id="viewHtmlCodeBtn" type="button" class="action-btn bg-indigo-600 hover:bg-indigo-700 text-white shadow-[0_3px_0_#3730a3]">
+            App HTML Code
+          </button>
+          <button id="openPasteJsonBtn" type="button" class="action-btn bg-[#e8f1fd] hover:bg-[#dbeafe] border border-[#bfdbfe] text-[#1d4ed8] shadow-[0_3px_0_#93c5fd]">
             Paste JSON Restore
           </button>
-          <button id="openResetBtn" type="button" class="px-3 py-2.5 rounded-xl bg-[#fef2f2] hover:bg-[#fee2e2] border border-[#fecaca] text-[#dc2626] text-xs font-extrabold cursor-pointer">
+          <button id="openResetBtn" type="button" class="action-btn bg-[#fef2f2] hover:bg-[#fee2e2] border border-[#fecaca] text-[#dc2626] shadow-[0_3px_0_#fca5a5]">
             Reset All Data
           </button>
         </div>
@@ -549,23 +684,23 @@
     </section>
   </main>
 
-  <!-- ==================== FIXED BOTTOM NAVIGATION ==================== -->
-  <nav class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#dbe6f4]">
+  <!-- ==================== LIGHT PASTEL COLORFUL BOTTOM NAVIGATION ==================== -->
+  <nav class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#cbd5e1]">
     <div class="max-w-2xl mx-auto px-2 py-1.5 grid grid-cols-4 gap-1">
       <button type="button" data-nav="today" class="nav-btn active">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
         <span>Today</span>
       </button>
       <button type="button" data-nav="index" class="nav-btn">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M14 7h7v7"></path></svg>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M14 7h7v7"></path></svg>
         <span>Index</span>
       </button>
       <button type="button" data-nav="quotes" class="nav-btn">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
         <span>Quotes</span>
       </button>
       <button type="button" data-nav="history" class="nav-btn">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
         <span>History</span>
       </button>
     </div>
@@ -622,7 +757,7 @@
     </div>
   </div>
 
-  <!-- ==================== BACKUP / COPY MODAL ==================== -->
+  <!-- ==================== BACKUP / COPY / HTML CODE MODAL ==================== -->
   <div id="copyCodeModal" class="modal-backdrop hidden">
     <div class="rd-card w-full max-w-md p-4 space-y-3">
       <div class="flex items-center justify-between gap-2">
@@ -662,7 +797,6 @@
       var BASE_INDEX = 1000;
       var IDEAL_DAILY_PACE = 32;
       var PROJ_DAYS = 730;
-      var MOMENTUM_GRAVITY = 6;
       var PENALTY_TAGS = ['YouTube', 'Twitter/X', 'Overthinking'];
       var ALL_TAGS = ['None', 'YouTube', 'Twitter/X', 'Overthinking'];
 
@@ -686,51 +820,17 @@
         { id: 'q8', text: "The unexamined life is not worth living.", author: "Socrates", category: "Odyssey/Greek" },
         { id: 'q9', text: "The first and greatest victory is to conquer yourself.", author: "Plato", category: "Odyssey/Greek" },
         { id: 'q10', text: "Excellence is never an accident; it is a habit.", author: "Aristotle", category: "Odyssey/Greek" },
-        { id: 'q11', text: "Knowing yourself is the beginning of all wisdom.", author: "Aristotle", category: "Odyssey/Greek" },
-        { id: 'q12', text: "We are what we repeatedly do. Excellence, then, is not an act, but a habit.", author: "Will Durant", category: "Odyssey/Greek" },
         { id: 'q13', text: "Victory belongs to the most persevering.", author: "Napoleon Bonaparte", category: "Napoleon/Strategy" },
         { id: 'q14', text: "Impossible is a word to be found only in the dictionary of fools.", author: "Napoleon Bonaparte", category: "Napoleon/Strategy" },
         { id: 'q15', text: "Take time to deliberate, but when the time for action arrives, stop thinking and go in.", author: "Napoleon Bonaparte", category: "Napoleon/Strategy" },
-        { id: 'q16', text: "Courage isn't having the strength to go on—it is going on when you don't have strength.", author: "Napoleon Bonaparte", category: "Napoleon/Strategy" },
-        { id: 'q17', text: "Victorious warriors win first and then go to war, while defeated warriors go to war first and then seek to win.", author: "Sun Tzu", category: "Napoleon/Strategy" },
-        { id: 'q18', text: "In the midst of chaos, there is also opportunity.", author: "Sun Tzu", category: "Napoleon/Strategy" },
-        { id: 'q19', text: "Know thy self, know thy enemy. A thousand battles, a thousand victories.", author: "Sun Tzu", category: "Napoleon/Strategy" },
-        { id: 'q20', text: "There is nothing outside of yourself that can ever enable you to get better.", author: "Miyamoto Musashi", category: "Napoleon/Strategy" },
-        { id: 'q21', text: "Think lightly of yourself and deeply of the world.", author: "Miyamoto Musashi", category: "Napoleon/Strategy" },
-        { id: 'q22', text: "Give me six hours to chop down a tree and I will spend the first four sharpening the axe.", author: "Abraham Lincoln", category: "Napoleon/Strategy" },
-        { id: 'q23', text: "The best way to predict the future is to create it.", author: "Peter Drucker", category: "Napoleon/Strategy" },
-        { id: 'q24', text: "You have power over your mind—not outside events. Realize this, and you will find strength.", author: "Marcus Aurelius", category: "Stoics" },
-        { id: 'q25', text: "The impediment to action advances action. What stands in the way becomes the way.", author: "Marcus Aurelius", category: "Stoics" },
-        { id: 'q26', text: "Waste no more time arguing about what a good man should be. Be one.", author: "Marcus Aurelius", category: "Stoics" },
-        { id: 'q27', text: "The happiness of your life depends upon the quality of your thoughts.", author: "Marcus Aurelius", category: "Stoics" },
-        { id: 'q28', text: "If it is not right, do not do it; if it is not true, do not say it.", author: "Marcus Aurelius", category: "Stoics" },
+        { id: 'q17', text: "Victorious warriors win first and then go to war.", author: "Sun Tzu", category: "Napoleon/Strategy" },
+        { id: 'q24', text: "You have power over your mind—not outside events.", author: "Marcus Aurelius", category: "Stoics" },
+        { id: 'q25', text: "The impediment to action advances action.", author: "Marcus Aurelius", category: "Stoics" },
         { id: 'q29', text: "We suffer more often in imagination than in reality.", author: "Seneca", category: "Stoics" },
-        { id: 'q30', text: "Luck is what happens when preparation meets opportunity.", author: "Seneca", category: "Stoics" },
-        { id: 'q31', text: "Difficulties strengthen the mind, as labor does the body.", author: "Seneca", category: "Stoics" },
-        { id: 'q32', text: "It is not that we have a short time to live, but that we waste a lot of it.", author: "Seneca", category: "Stoics" },
-        { id: 'q33', text: "Begin at once to live, and count each separate day as a separate life.", author: "Seneca", category: "Stoics" },
-        { id: 'q34', text: "First say to yourself what you would be; and then do what you have to do.", author: "Epictetus", category: "Stoics" },
-        { id: 'q35', text: "How long are you going to wait before you demand the best for yourself?", author: "Epictetus", category: "Stoics" },
-        { id: 'q36', text: "No man is free who is not master of himself.", author: "Epictetus", category: "Stoics" },
-        { id: 'q37', text: "Circumstances don't make the man, they only reveal him to himself.", author: "Epictetus", category: "Stoics" },
         { id: 'q38', text: "You have the right to work, but never to the fruit of work.", author: "Bhagavad Gita", category: "Indian Wisdom" },
-        { id: 'q39', text: "The mind acts like an enemy for those who do not control it.", author: "Bhagavad Gita", category: "Indian Wisdom" },
-        { id: 'q40', text: "Man is made by his belief. As he believes, so he is.", author: "Bhagavad Gita", category: "Indian Wisdom" },
         { id: 'q41', text: "Arise, awake, and stop not until the goal is reached.", author: "Swami Vivekananda", category: "Indian Wisdom" },
-        { id: 'q42', text: "Take up one idea. Make that one idea your life—think of it, dream of it, live on that idea.", author: "Swami Vivekananda", category: "Indian Wisdom" },
-        { id: 'q43', text: "All power is within you; you can do anything and everything.", author: "Swami Vivekananda", category: "Indian Wisdom" },
-        { id: 'q44', text: "Once you start working on something, don't be afraid of failure and don't abandon it.", author: "Chanakya", category: "Indian Wisdom" },
-        { id: 'q45', text: "Education is the best friend. An educated person is respected everywhere.", author: "Chanakya", category: "Indian Wisdom" },
-        { id: 'q46', text: "As soon as the fear approaches near, attack and destroy it.", author: "Chanakya", category: "Indian Wisdom" },
+        { id: 'q44', text: "Once you start working on something, don't be afraid of failure.", author: "Chanakya", category: "Indian Wisdom" },
         { id: 'q47', text: "Discipline is the bridge between goals and accomplishment.", author: "Jim Rohn", category: "Discipline" },
-        { id: 'q48', text: "The secret of getting ahead is getting started.", author: "Mark Twain", category: "Discipline" },
-        { id: 'q49', text: "Action is the foundational key to all success.", author: "Pablo Picasso", category: "Discipline" },
-        { id: 'q50', text: "Do what you can, with what you have, where you are.", author: "Theodore Roosevelt", category: "Discipline" },
-        { id: 'q51', text: "Nothing in the world can take the place of persistence.", author: "Calvin Coolidge", category: "Discipline" },
-        { id: 'q52', text: "I am the master of my fate, I am the captain of my soul.", author: "William Ernest Henley", category: "Discipline" },
-        { id: 'q53', text: "Energy and persistence conquer all things.", author: "Benjamin Franklin", category: "Discipline" },
-        { id: 'q54', text: "It does not matter how slowly you go as long as you do not stop.", author: "Confucius", category: "Discipline" },
-        { id: 'q55', text: "He who conquers himself is the mightiest warrior.", author: "Confucius", category: "Discipline" },
         { id: 'q56', text: "Fall seven times and stand up eight.", author: "Japanese Proverb", category: "Discipline" }
       ];
 
@@ -746,243 +846,18 @@
         {"q": "Do not wait for courage. Act, and let courage catch up.", "a": "Joan of Arc"},
         {"q": "The work you avoid today becomes the weight you carry tomorrow.", "a": "Original"},
         {"q": "Make your habits stronger than your moods.", "a": "Marcus Aurelius"},
-        {"q": "The road does not become easier; you become more capable.", "a": "Odysseus"},
         {"q": "One focused hour can change the direction of an entire day.", "a": "Original"},
         {"q": "Stop negotiating with the task. Start doing it.", "a": "Original"},
-        {"q": "A goal without a daily appointment is only a wish.", "a": "Original"},
         {"q": "You can be tired and still take the next honest step.", "a": "Seneca"},
-        {"q": "Do not measure yourself by yesterday's comfort; measure yourself by today's effort.", "a": "Original"},
         {"q": "The first victory is getting started.", "a": "Plato"},
         {"q": "Let your standards be louder than your feelings.", "a": "Original"},
         {"q": "A strong mind returns to the task after every distraction.", "a": "Epictetus"},
-        {"q": "If the path is hard, make your effort steady, not dramatic.", "a": "Hector"},
-        {"q": "The price of progress is paid in ordinary, repeated work.", "a": "Original"},
-        {"q": "You cannot control the result completely; you can control the preparation.", "a": "Marcus Aurelius"},
         {"q": "Do today's duty before dreaming about tomorrow's reward.", "a": "Bhagavad Gita"},
-        {"q": "A promise to yourself is still a promise. Keep it.", "a": "Original"},
-        {"q": "Do not let one wasted morning become a wasted day.", "a": "Original"},
-        {"q": "The mind grows stronger each time it refuses an easy escape.", "a": "Epictetus"},
         {"q": "Ambition points the way; discipline walks it.", "a": "Napoleon"},
-        {"q": "You are not behind when you are moving with purpose.", "a": "Original"},
         {"q": "Begin imperfectly. Improve honestly. Continue relentlessly.", "a": "Original"},
         {"q": "A calm mind can do more than a frantic one.", "a": "Marcus Aurelius"},
-        {"q": "The next page of your life is written by the next action.", "a": "Original"},
-        {"q": "Do not ask whether the task is pleasant. Ask whether it matters.", "a": "Seneca"},
-        {"q": "You do not rise to your dreams; you fall to your habits.", "a": "Original"},
-        {"q": "A setback is information, not an identity.", "a": "Original"},
-        {"q": "The strongest person in the room may be the one who keeps working quietly.", "a": "Original"},
         {"q": "When motivation leaves, let routine take the shift.", "a": "Original"},
-        {"q": "The mountain is climbed one deliberate step at a time.", "a": "Lao Tzu"},
-        {"q": "Make your attention a weapon you aim carefully.", "a": "Miyamoto Musashi"},
-        {"q": "Do not spend the day wishing for a different one. Use this one.", "a": "Marcus Aurelius"},
-        {"q": "Your competition cannot do your repetitions for you.", "a": "Original"},
-        {"q": "A clear purpose makes hard work easier to carry.", "a": "Nietzsche"},
-        {"q": "Do not confuse planning with progress. Put something into motion.", "a": "Original"},
-        {"q": "Every time you return to the task, you train your focus.", "a": "Original"},
-        {"q": "The work may be slow; make sure it is moving.", "a": "Original"},
-        {"q": "You cannot harvest what you refuse to plant.", "a": "Confucius"},
-        {"q": "Act with urgency, but think with patience.", "a": "Original"},
-        {"q": "A disciplined ordinary day beats an occasional heroic day.", "a": "Original"},
-        {"q": "Let difficulty reveal your training, not your limits.", "a": "Hector"},
         {"q": "The best time to restart is the moment you notice you stopped.", "a": "Original"},
-        {"q": "Do not wait for a perfect mood to do meaningful work.", "a": "Original"},
-        {"q": "A person who masters attention masters a large part of life.", "a": "Epictetus"},
-        {"q": "You owe your potential an honest attempt.", "a": "Original"},
-        {"q": "Turn your frustration into a finished task.", "a": "Original"},
-        {"q": "The future respects preparation more than intention.", "a": "Original"},
-        {"q": "Choose the action that your future self will thank you for.", "a": "Original"},
-        {"q": "Do not chase intensity; build consistency.", "a": "Original"},
-        {"q": "A focused mind makes ordinary time powerful.", "a": "Marcus Aurelius"},
-        {"q": "You can start again without starting from zero.", "a": "Original"},
-        {"q": "If you want a different result, protect a different routine.", "a": "Original"},
-        {"q": "Courage is continuing while the outcome is still uncertain.", "a": "Aristotle"},
-        {"q": "Make progress visible: finish one thing before opening five more.", "a": "Original"},
-        {"q": "Do not let comfort become the ruler of your decisions.", "a": "Diogenes"},
-        {"q": "Your habits are votes for the person you are becoming.", "a": "Original"},
-        {"q": "The task does not need your confidence; it needs your attention.", "a": "Original"},
-        {"q": "Work quietly until your progress becomes undeniable.", "a": "Original"},
-        {"q": "A hard beginning is still a beginning.", "a": "Odysseus"},
-        {"q": "The hour you have is more useful than the hour you wish you had.", "a": "Original"},
-        {"q": "Do not surrender the whole day to one bad moment.", "a": "Original"},
-        {"q": "Train your mind to return, not to never wander.", "a": "Epictetus"},
-        {"q": "Great outcomes are often built from unremarkable days.", "a": "Original"},
-        {"q": "Do the next useful thing, not the easiest distracting thing.", "a": "Original"},
-        {"q": "A warrior's discipline is shown after the excitement fades.", "a": "Miyamoto Musashi"},
-        {"q": "Your pace can be slow; your direction must be true.", "a": "Lao Tzu"},
-        {"q": "Every completed task makes the next promise easier to keep.", "a": "Original"},
-        {"q": "Do not fear the size of the goal; respect the size of the daily effort.", "a": "Original"},
-        {"q": "The strongest comeback begins with one honest session.", "a": "Original"},
-        {"q": "You become reliable by doing what you said you would do.", "a": "Original"},
-        {"q": "Do not wait to be chosen. Prepare until you are ready.", "a": "Alexander the Great"},
-        {"q": "Protect your first hour from other people's priorities.", "a": "Original"},
-        {"q": "A distracted day is not fixed by more tabs; it is fixed by focus.", "a": "Original"},
-        {"q": "Make your effort measurable, then make it repeatable.", "a": "Original"},
-        {"q": "The mind that endures discomfort earns freedom from excuses.", "a": "Seneca"},
-        {"q": "When you cannot do everything, do the most important thing.", "a": "Marcus Aurelius"},
-        {"q": "A goal becomes real when it enters your calendar.", "a": "Original"},
-        {"q": "Do not mistake movement for progress; finish what matters.", "a": "Original"},
-        {"q": "Your future is listening to what you do today.", "a": "Original"},
-        {"q": "A strong character is built in choices too small to impress anyone.", "a": "Aristotle"},
-        {"q": "Take the first step before your doubts hold a meeting.", "a": "Original"},
-        {"q": "Let the difficulty sharpen you, not sour you.", "a": "Original"},
-        {"q": "You cannot think your way into a habit you refuse to practise.", "a": "Original"},
-        {"q": "The day is not lost until you stop trying to use it.", "a": "Original"},
-        {"q": "Be harder to distract than to discourage.", "a": "Original"},
-        {"q": "Do not seek an easy road; build the strength to travel your road.", "a": "Original"},
-        {"q": "A clear desk cannot replace a clear commitment. Begin.", "a": "Original"},
-        {"q": "The discipline to return is more valuable than a perfect streak.", "a": "Original"},
-        {"q": "If it matters, give it your best hour—not your leftover minutes.", "a": "Original"},
-        {"q": "The work you repeat becomes the strength you own.", "a": "Original"},
-        {"q": "Do not let temporary emotion make permanent decisions.", "a": "Marcus Aurelius"},
-        {"q": "A good plan earns respect only when it meets action.", "a": "Napoleon"},
-        {"q": "You are allowed to move slowly; you are not allowed to give up casually.", "a": "Original"},
-        {"q": "Finish one difficult thing today. Let that be your proof.", "a": "Original"},
-        {"q": "The mind becomes steady by practising steadiness.", "a": "Epictetus"},
-        {"q": "A meaningful life is assembled one meaningful choice at a time.", "a": "Original"},
-        {"q": "Do not wait for the storm to pass; learn to keep your course.", "a": "Odysseus"},
-        {"q": "Your limits deserve testing, not worship.", "a": "Original"},
-        {"q": "The moment you begin is the moment resistance loses some power.", "a": "Original"},
-        {"q": "Make fewer promises. Keep every one you make to yourself.", "a": "Original"},
-        {"q": "The reward is not only the result; it is the person the work creates.", "a": "Original"},
-        {"q": "When the goal feels distant, shorten the distance to the next step.", "a": "Original"},
-        {"q": "Do not use yesterday's failure as today's instruction to quit.", "a": "Original"},
-        {"q": "A quiet hour of deep work can defeat a day of scattered effort.", "a": "Original"},
-        {"q": "You cannot command the wind, but you can adjust your sails.", "a": "Epictetus"},
-        {"q": "Do not ask for an easier task; build a stronger method.", "a": "Original"},
-        {"q": "The habit of beginning is a superpower.", "a": "Original"},
-        {"q": "A strong finish begins with an honest start.", "a": "Original"},
-        {"q": "Let your actions answer the doubts you cannot silence.", "a": "Original"},
-        {"q": "No one can do your practice on your behalf.", "a": "Miyamoto Musashi"},
-        {"q": "The best revenge on wasted time is to use the time you have left.", "a": "Original"},
-        {"q": "Choose effort now over regret later.", "a": "Original"},
-        {"q": "Do not wait for pressure to make you serious.", "a": "Original"},
-        {"q": "The task in front of you is the doorway to the goal beyond you.", "a": "Original"},
-        {"q": "Train consistency on easy days so it can carry you on hard days.", "a": "Original"},
-        {"q": "A focused person turns limits into a plan.", "a": "Original"},
-        {"q": "Do not make a home out of hesitation.", "a": "Original"},
-        {"q": "One page read with attention is better than ten pages skimmed in panic.", "a": "Original"},
-        {"q": "A brave decision is often followed by many ordinary acts of discipline.", "a": "Joan of Arc"},
-        {"q": "Do not confuse being busy with becoming better.", "a": "Original"},
-        {"q": "The day rewards those who give it direction.", "a": "Original"},
-        {"q": "Start before the fear has finished explaining itself.", "a": "Original"},
-        {"q": "A good life is not found; it is practised.", "a": "Seneca"},
-        {"q": "Let the standard be progress, not applause.", "a": "Original"},
-        {"q": "The next repetition is where strength is made.", "a": "Original"},
-        {"q": "You cannot recover lost time, but you can stop losing this moment.", "a": "Original"},
-        {"q": "Keep your word to yourself when nobody is checking.", "a": "Marcus Aurelius"},
-        {"q": "Do not make your goals smaller to protect your comfort.", "a": "Original"},
-        {"q": "A little done with focus is better than much imagined.", "a": "Original"},
-        {"q": "The strongest plan is the one you actually follow.", "a": "Original"},
-        {"q": "You are building evidence that you can trust yourself.", "a": "Original"},
-        {"q": "Do not wait for the perfect conditions; create a workable one.", "a": "Original"},
-        {"q": "A difficult chapter does not decide the whole story.", "a": "Original"},
-        {"q": "Work is how intention becomes visible.", "a": "Original"},
-        {"q": "Your attention is your life in its most practical form. Spend it wisely.", "a": "Original"},
-        {"q": "A steady mind can cross a rough season.", "a": "Marcus Aurelius"},
-        {"q": "Do the work that makes excuses unnecessary.", "a": "Original"},
-        {"q": "The goal is not to feel motivated every day; it is to keep your direction.", "a": "Original"},
-        {"q": "Make discipline your default, not your emergency response.", "a": "Original"},
-        {"q": "If you fall out of rhythm, return at the next opportunity.", "a": "Original"},
-        {"q": "Do not let the fear of a long journey prevent the first mile.", "a": "Lao Tzu"},
-        {"q": "The quality of your days shapes the quality of your life.", "a": "An idea from Stoicism"},
-        {"q": "You can either protect your distractions or protect your ambition.", "a": "Original"},
-        {"q": "The strongest answer to doubt is consistent effort.", "a": "Original"},
-        {"q": "Do not count the hours only; make the hours count.", "a": "Original"},
-        {"q": "A worthy goal asks for patience before it gives results.", "a": "Original"},
-        {"q": "Begin with what you have. Improve with what you learn.", "a": "Original"},
-        {"q": "A focused ten minutes is a better beginning than another hour of delay.", "a": "Original"},
-        {"q": "Be loyal to the process when the outcome is quiet.", "a": "Original"},
-        {"q": "Your next action matters more than your last excuse.", "a": "Original"},
-        {"q": "The mind follows the path you practise most.", "a": "Original"},
-        {"q": "Do not quit in the middle of becoming capable.", "a": "Original"},
-        {"q": "Let today's effort be a message to tomorrow's self.", "a": "Original"},
-        {"q": "A warrior is not made by one battle, but by returning prepared.", "a": "Inspired by the Iliad"},
-        {"q": "Do not wait for certainty; move with purpose and adjust.", "a": "Original"},
-        {"q": "The work becomes lighter when you stop carrying the argument against it.", "a": "Original"},
-        {"q": "Small disciplines repeated with care create extraordinary change.", "a": "Original"},
-        {"q": "The first duty of ambition is to become dependable.", "a": "Original"},
-        {"q": "Protect your focus as carefully as you protect your time.", "a": "Original"},
-        {"q": "A goal is a direction; today's work is the distance travelled.", "a": "Original"},
-        {"q": "Do not let a passing feeling overrule a lasting commitment.", "a": "Epictetus"},
-        {"q": "You are closer after every honest attempt, even when progress is hard to see.", "a": "Original"},
-        {"q": "Finish the session before judging your ability.", "a": "Original"},
-        {"q": "A strong future is made from unglamorous decisions.", "a": "Original"},
-        {"q": "The path to mastery is repetition with attention.", "a": "Miyamoto Musashi"},
-        {"q": "You do not need a new life today; you need a better next hour.", "a": "Original"},
-        {"q": "Do not wait to become confident. Give yourself evidence.", "a": "Original"},
-        {"q": "When you feel stuck, reduce the task—not the ambition.", "a": "Original"},
-        {"q": "Let action interrupt overthinking.", "a": "Original"},
-        {"q": "The disciplined person does not obey every impulse.", "a": "Marcus Aurelius"},
-        {"q": "Your effort is never wasted when it teaches you how to improve.", "a": "Original"},
-        {"q": "Do not let a slow result make you abandon a strong routine.", "a": "Original"},
-        {"q": "Choose the hard thing that moves you forward over the easy thing that keeps you still.", "a": "Original"},
-        {"q": "The distance between intention and achievement is filled with work.", "a": "Original"},
-        {"q": "A better tomorrow begins with an unremarkable decision today.", "a": "Original"},
-        {"q": "Stay patient with results and strict with your routine.", "a": "Original"},
-        {"q": "You can restart your focus as many times as the day requires.", "a": "Original"},
-        {"q": "Do not spend your strength wishing the task were different.", "a": "Original"},
-        {"q": "The person you want to become is shaped by what you practise now.", "a": "Original"},
-        {"q": "A single completed priority is a real victory.", "a": "Original"},
-        {"q": "Let your discipline survive the days when your enthusiasm does not.", "a": "Original"},
-        {"q": "Do not ask whether you can finish the whole mountain. Take the next step.", "a": "Odysseus"},
-        {"q": "The work you do in private builds the confidence you show in public.", "a": "Original"},
-        {"q": "Make today useful, even if it cannot be perfect.", "a": "Original"},
-        {"q": "The best way out of delay is a beginning.", "a": "Original"},
-        {"q": "Every return to your purpose is a small act of strength.", "a": "Original"},
-        {"q": "Do not let comfort negotiate away your future.", "a": "Original"},
-        {"q": "Be present for the work; the result will arrive in its own time.", "a": "Bhagavad Gita"},
-        {"q": "A mind trained to focus is an advantage no one can take from you.", "a": "Original"},
-        {"q": "Your standards become real only when they shape your schedule.", "a": "Original"},
-        {"q": "Keep moving; clarity often appears after action.", "a": "Original"},
-        {"q": "Do not make motivation the gatekeeper of your effort.", "a": "Original"},
-        {"q": "The only session you can improve is the one you begin.", "a": "Original"},
-        {"q": "A strong life is built by repeatedly doing what matters.", "a": "Original"},
-        {"q": "You cannot change the beginning, but you can choose the next chapter.", "a": "Original"},
-        {"q": "Let every distraction wait until the important work is done.", "a": "Original"},
-        {"q": "Your potential is a responsibility, not a decoration.", "a": "Original"},
-        {"q": "The difference is often not talent, but who returns tomorrow.", "a": "Original"},
-        {"q": "Do not chase the feeling of progress. Complete the work that creates it.", "a": "Original"},
-        {"q": "A calm, steady effort outlasts a burst of excitement.", "a": "Original"},
-        {"q": "Make the next choice one your future self can respect.", "a": "Original"},
-        {"q": "The strongest habit is beginning again without drama.", "a": "Original"},
-        {"q": "If you want to go far, make consistency your companion.", "a": "Confucius"},
-        {"q": "Do not surrender your goals to a temporary mood.", "a": "Original"},
-        {"q": "A focused day is built one protected block at a time.", "a": "Original"},
-        {"q": "Take responsibility for the next step; that is where your power lives.", "a": "Marcus Aurelius"},
-        {"q": "Stop waiting for the perfect version of yourself to appear. Train the one you have.", "a": "Original"},
-        {"q": "You become stronger every time you do what you said you would do.", "a": "Original"},
-        {"q": "Let your work be louder than your worry.", "a": "Original"},
-        {"q": "Do not fear starting small; fear staying still.", "a": "Original"},
-        {"q": "A goal pursued daily becomes part of your character.", "a": "Original"},
-        {"q": "When the mind says later, give it one minute of action now.", "a": "Original"},
-        {"q": "Keep your eyes on the purpose and your hands on the task.", "a": "Original"},
-        {"q": "The road to excellence is ordinary work done extraordinarily consistently.", "a": "Original"},
-        {"q": "Do not wait for a sign. Your responsibility is the sign.", "a": "Original"},
-        {"q": "Make this day a deposit in the life you want.", "a": "Original"},
-        {"q": "One disciplined choice can change the direction of a week.", "a": "Original"},
-        {"q": "Begin. Continue. Correct. Repeat.", "a": "Original"},
-        {"q": "Let no unfinished task convince you that you are incapable.", "a": "Original"},
-        {"q": "The strongest promise is the one kept through inconvenience.", "a": "Original"},
-        {"q": "Work with patience; act with courage; finish with integrity.", "a": "Original"},
-        {"q": "A great comeback is built quietly, one day at a time.", "a": "Original"},
-        {"q": "You are allowed to struggle. You are not required to surrender.", "a": "Original"},
-        {"q": "Turn the time you have into the progress you need.", "a": "Original"},
-        {"q": "Do not let your attention be rented out by every notification.", "a": "Original"},
-        {"q": "The next right action is usually simpler than the story in your head.", "a": "Original"},
-        {"q": "Your discipline today is freedom for your future.", "a": "Original"},
-        {"q": "Finish what you start, or consciously choose what matters more.", "a": "Original"},
-        {"q": "Do not seek applause for preparation. Prepare anyway.", "a": "Original"},
-        {"q": "A strong mind does not need easy days to stay committed.", "a": "Original"},
-        {"q": "Make progress your routine and motivation a bonus.", "a": "Original"},
-        {"q": "The work is the way. Take it one step at a time.", "a": "Original"},
-        {"q": "Your life changes when your daily choices change.", "a": "Original"},
-        {"q": "Do something today that makes tomorrow easier.", "a": "Original"},
-        {"q": "Do not let the size of the challenge steal the value of the first step.", "a": "Original"},
-        {"q": "Be patient enough to learn and brave enough to try.", "a": "Original"},
-        {"q": "The task you begin now is better than the perfect plan you postpone.", "a": "Original"},
-        {"q": "Stay in the arena of effort; results need time to catch up.", "a": "Original"},
-        {"q": "Choose focus over noise, action over delay, and progress over perfection.", "a": "Original"},
-        {"q": "You are not waiting for time. You are deciding how to use it.", "a": "Original"},
         {"q": "Make your next hour count.", "a": "Original"}
       ];
 
@@ -996,6 +871,7 @@
           slots: JSON.parse(JSON.stringify(DEFAULT_SLOTS)),
           days: {},
           battles: {},
+          pics: { mom: null, maya: null },
           customQuotes: [],
           savedQuoteIds: []
         };
@@ -1008,6 +884,7 @@
             if (parsed && typeof parsed === 'object') {
               var s = Object.assign(defaultState(), parsed);
               if (!s.battles) s.battles = {};
+              if (!s.pics) s.pics = { mom: null, maya: null };
               return s;
             }
           }
@@ -1023,6 +900,7 @@
       var activeNav = 'today';
       var chartMode = 'index';
       var chartTF = '2Y';
+      var battleTF = 'ALL';
       var chartInstance = null;
       var battleChartInstance = null;
       var activeQuoteCat = 'All';
@@ -1080,10 +958,14 @@
       var selectedDate = getTodayKey() < LOCKED_START_DATE ? LOCKED_START_DATE : getTodayKey();
       var quoteIdx = Math.abs(dayIndexFromStart(selectedDate)) % DEFAULT_QUOTES.length;
 
-      var timers = {};
-      DEFAULT_SLOTS.forEach(function (s) {
-        timers[s.id] = { remaining: 3 * 3600, running: false, interval: null };
-      });
+      function spawnEmojiPopup(score) {
+        var emojiMap = { 1: '💀', 2: '😫', 3: '😔', 4: '😕', 5: '😐', 6: '🙂', 7: '😊', 8: '💪', 9: '🔥', 10: '👑' };
+        var el = document.createElement('div');
+        el.className = 'emoji-popup';
+        el.textContent = emojiMap[score] || '⭐';
+        document.body.appendChild(el);
+        setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 1150);
+      }
 
       var toastTimer = null;
       function showToast(msg) {
@@ -1092,25 +974,7 @@
           el.textContent = msg;
           el.style.opacity = '1';
           if (toastTimer) clearTimeout(toastTimer);
-          toastTimer = setTimeout(function () { el.style.opacity = '0'; }, 2600);
-        } catch (e) {}
-      }
-
-      function playBeep() {
-        try {
-          var AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (!AudioCtx) return;
-          var ctx = new AudioCtx();
-          var osc = ctx.createOscillator();
-          var gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(740, ctx.currentTime);
-          gain.gain.setValueAtTime(0.08, ctx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.5);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start();
-          osc.stop(ctx.currentTime + 0.5);
+          toastTimer = setTimeout(function () { el.style.opacity = '0'; }, 2400);
         } catch (e) {}
       }
 
@@ -1118,10 +982,14 @@
 
       function getBattleForDay(dateKey) {
         var b = state.battles && state.battles[dateKey];
-        if (b && (b.side === 'mom' || b.side === 'maya') && b.val > 0) return b;
+        if (b && typeof b.val === 'number') {
+          if (b.side === 'mom' && b.val > 0) return b;
+          if (b.side === 'maya' && b.val > 0) return b;
+          if (b.val === 0) return { side: 'neutral', val: 0, auto: false };
+        }
         var todayKey = getTodayKey();
         if (dateKey >= LOCKED_START_DATE && dateKey < todayKey) {
-          return { side: 'maya', val: 10, auto: true };
+          return { side: 'maya', val: 4, auto: true };
         }
         return null;
       }
@@ -1131,36 +999,25 @@
         var isPast = dateKey >= LOCKED_START_DATE && dateKey < todayKey;
         var hasRecord = Object.prototype.hasOwnProperty.call(state.days, dateKey);
         var dayData = state.days[dateKey] || {};
-        var loggedCount = 0;
-        var rawScore = 0;
-        var distractionPenalty = 0;
-        var missedSlots = 0;
+        var loggedCount = 0, rawScore = 0, distractionPenalty = 0, missedSlots = 0;
 
         state.slots.forEach(function (slot) {
           var entry = dayData[slot.id];
           if (entry && typeof entry.score === 'number' && entry.score >= 1 && entry.score <= 10) {
             loggedCount++;
             rawScore += entry.score;
-            if (entry.distraction && PENALTY_TAGS.indexOf(entry.distraction) !== -1) {
-              distractionPenalty -= 3;
-            }
+            if (entry.distraction && PENALTY_TAGS.indexOf(entry.distraction) !== -1) distractionPenalty -= 3;
           } else {
             missedSlots++;
           }
         });
 
-        var missPenalty = 0;
-        var fullSkip = false;
+        var missPenalty = 0, fullSkip = false;
         if (isPast || (hasRecord && dateKey !== todayKey)) {
-          if (loggedCount === 0) {
-            missPenalty = -60;
-            fullSkip = true;
-          } else if (missedSlots > 0) {
-            missPenalty = -10 * missedSlots;
-          }
+          if (loggedCount === 0) { missPenalty = -60; fullSkip = true; }
+          else if (missedSlots > 0) { missPenalty = -10 * missedSlots; }
         }
 
-        var totalPenalty = distractionPenalty + missPenalty;
         return {
           dateKey: dateKey,
           loggedCount: loggedCount,
@@ -1168,8 +1025,8 @@
           rawScore: rawScore,
           distractionPenalty: distractionPenalty,
           missPenalty: missPenalty,
-          totalPenalty: totalPenalty,
-          netScore: rawScore + totalPenalty,
+          totalPenalty: distractionPenalty + missPenalty,
+          netScore: rawScore + distractionPenalty + missPenalty,
           fullSkip: fullSkip,
           isPast: isPast,
           battle: getBattleForDay(dateKey)
@@ -1184,23 +1041,15 @@
         var end = tk < LOCKED_START_DATE ? LOCKED_START_DATE : tk;
         if (allKeys.length > 0 && allKeys[allKeys.length - 1] > end) end = allKeys[allKeys.length - 1];
 
-        var list = [];
-        var cur = LOCKED_START_DATE;
-        var cumul = BASE_INDEX;
-        var ath = BASE_INDEX;
-        var atl = BASE_INDEX;
-        var maxDD = 0;
-        var streak = 0;
-        var shieldDays = 0;
-        var safety = 0;
+        var list = [], cur = LOCKED_START_DATE, cumul = BASE_INDEX;
+        var ath = BASE_INDEX, atl = BASE_INDEX, maxDD = 0, streak = 0, shieldDays = 0, safety = 0;
 
         while (cur <= end && safety < 1500) {
           var st = computeDayStats(cur);
           cumul += st.netScore;
           if (cumul > ath) ath = cumul;
           if (cumul < atl) atl = cumul;
-          var dd = ath - cumul;
-          if (dd > maxDD) maxDD = dd;
+          if (ath - cumul > maxDD) maxDD = ath - cumul;
 
           if (st.loggedCount === 4) { streak++; shieldDays++; }
           else if (st.isPast || st.fullSkip) { streak = 0; }
@@ -1212,8 +1061,6 @@
 
         var last7 = list.slice(-7);
         var ma7 = last7.length ? Math.round(last7.reduce(function (a, b) { return a + b.indexAfter; }, 0) / last7.length) : BASE_INDEX;
-        var actualPace = (cumul - BASE_INDEX) / (list.length || 1);
-
         return {
           list: list,
           currentIndex: cumul,
@@ -1223,7 +1070,7 @@
           ma7: ma7,
           streak: streak,
           shields: Math.floor(shieldDays / 7),
-          actualPace: actualPace
+          actualPace: (cumul - BASE_INDEX) / (list.length || 1)
         };
       }
 
@@ -1238,7 +1085,7 @@
             mapM[mk].count++;
             if (item.battle) {
               if (item.battle.side === 'mom') mapM[mk].mom += item.battle.val;
-              else mapM[mk].maya += item.battle.val;
+              else if (item.battle.side === 'maya') mapM[mk].maya += item.battle.val;
             }
           });
           return Object.keys(mapM).sort().map(function (k) { return mapM[k]; });
@@ -1252,7 +1099,7 @@
               netS += it.netScore;
               if (it.battle) {
                 if (it.battle.side === 'mom') momS += it.battle.val;
-                else mayaS += it.battle.val;
+                else if (it.battle.side === 'maya') mayaS += it.battle.val;
               }
             });
             weeks.push({
@@ -1278,6 +1125,16 @@
         });
       }
 
+      function filterTF(list, tf) {
+        if (tf === '7D') return list.slice(-7);
+        if (tf === '1M') return list.slice(-30);
+        if (tf === '3M') return list.slice(-90);
+        if (tf === '6M') return list.slice(-180);
+        if (tf === '1Y') return list.slice(-365);
+        if (tf === '2Y') return list.slice(-730);
+        return list;
+      }
+
       function getRank(idx) {
         if (idx >= 3000) return 'Legend';
         if (idx >= 2000) return 'Stoic Master';
@@ -1286,15 +1143,26 @@
         return 'Beginner';
       }
 
-      function escapeAttr(str) {
-        return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      function renderPics() {
+        var momEl = document.getElementById('momPicPreview');
+        var mayaEl = document.getElementById('mayaPicPreview');
+        if (state.pics && state.pics.mom) {
+          momEl.innerHTML = '<img src="' + state.pics.mom + '" class="w-full h-full object-cover" alt="Mom">';
+        } else {
+          momEl.innerHTML = '🌿';
+        }
+        if (state.pics && state.pics.maya) {
+          mayaEl.innerHTML = '<img src="' + state.pics.maya + '" class="w-full h-full object-cover" alt="Maya">';
+        } else {
+          mayaEl.innerHTML = '🔥';
+        }
       }
 
       function renderHeaderAndRank(tl) {
         document.getElementById('headerIdxBadge').textContent = 'IDX ' + tl.currentIndex.toLocaleString();
         document.getElementById('rankBadge').textContent = getRank(tl.currentIndex);
         document.getElementById('streakCount').textContent = tl.streak + 'd';
-        document.getElementById('shieldCount').textContent = tl.shields + (tl.shields === 1 ? ' Shield' : ' Shields');
+        document.getElementById('shieldCount').textContent = tl.shields;
       }
 
       function renderTodayTab() {
@@ -1308,25 +1176,51 @@
         else if (st.missPenalty < 0) subText += ' • Missed (' + st.missPenalty + ')';
         document.getElementById('selectedDateSub').textContent = subText;
 
-        // Render Battle Buttons
-        var b = st.battle;
-        var bBadge = document.getElementById('todayBattleBadge');
-        if (b) {
-          if (b.side === 'mom') {
-            bBadge.textContent = 'Mom +' + b.val;
-            bBadge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-black';
-          } else {
-            bBadge.textContent = (b.auto ? 'Auto Maya +' : 'Maya +') + b.val;
-            bBadge.className = 'px-2.5 py-0.5 rounded-full bg-red-100 text-red-800 text-[10px] font-black';
+        renderPics();
+
+        // 7-day rolling Tug-of-War balance (silently, no label)
+        var wMom = 0, wMaya = 0;
+        for (var dOff = 6; dOff >= 0; dOff--) {
+          var dk = addDays(selectedDate, -dOff);
+          if (dk < LOCKED_START_DATE) continue;
+          var db = getBattleForDay(dk);
+          if (db) {
+            if (db.side === 'mom') wMom += db.val;
+            else if (db.side === 'maya') wMaya += db.val;
           }
-        } else {
-          bBadge.textContent = 'Not Rated';
-          bBadge.className = 'px-2.5 py-0.5 rounded-full bg-[#f1f5f9] text-[#475569] text-[10px] font-extrabold';
         }
-        document.querySelectorAll('[data-battle-side]').forEach(function (btn) {
-          var side = btn.getAttribute('data-battle-side');
-          var val = Number(btn.getAttribute('data-battle-val'));
-          btn.classList.toggle('active', !!(b && !b.auto && b.side === side && b.val === val));
+        var wSum = wMom + wMaya;
+        var momPct = wSum === 0 ? 50 : Math.max(15, Math.min(85, Math.round((wMom / wSum) * 100)));
+        var mayaPct = 100 - momPct;
+
+        document.getElementById('arenaMayaBar').style.width = mayaPct + '%';
+        document.getElementById('arenaMomBar').style.width = momPct + '%';
+        document.getElementById('arenaMayaPct').textContent = mayaPct + '%';
+        document.getElementById('arenaMomPct').textContent = momPct + '%';
+
+        // Badge & Buttons reflect the selected day's rating
+        var b = st.battle;
+        var currentVal = 0;
+        if (b) {
+          if (b.side === 'mom') currentVal = b.val;
+          else if (b.side === 'maya') currentVal = -b.val;
+        }
+        var bBadge = document.getElementById('todayBattleBadge');
+        if (b && b.side === 'mom') {
+          bBadge.textContent = 'Mom +' + b.val;
+          bBadge.className = 'px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[9px] font-black';
+        } else if (b && b.side === 'maya') {
+          bBadge.textContent = (b.auto ? 'Auto Maya -' : 'Maya -') + b.val;
+          bBadge.className = 'px-2 py-0.5 rounded-full bg-red-100 text-red-800 text-[9px] font-black';
+        } else {
+          bBadge.textContent = '0 (Neutral)';
+          bBadge.className = 'px-2 py-0.5 rounded-full bg-white/90 text-slate-600 text-[9px] font-black border border-slate-200';
+        }
+
+        document.querySelectorAll('#unifiedBattleBtns [data-bval]').forEach(function (btn) {
+          var v = Number(btn.getAttribute('data-bval'));
+          var isMatch = (b && !b.auto) ? (currentVal === v) : (v === 0 && (!b || b.auto));
+          btn.classList.toggle('active', isMatch);
         });
 
         document.getElementById('dayRawScore').textContent = st.rawScore + '/40';
@@ -1334,16 +1228,16 @@
         document.getElementById('dayNetScore').textContent = (st.netScore >= 0 ? '+' : '') + st.netScore;
 
         var dayData = state.days[selectedDate] || {};
-        document.getElementById('slotsContainer').innerHTML = state.slots.map(function (slot) {
-          var entry = dayData[slot.id] || { score: null, note: '', distraction: 'None' };
+        document.getElementById('slotsContainer').innerHTML = state.slots.map(function (slot, sIdx) {
+          var entry = dayData[slot.id] || { score: null, distraction: 'None' };
           var hasScore = typeof entry.score === 'number' && entry.score >= 1 && entry.score <= 10;
           var hasPen = entry.distraction && PENALTY_TAGS.indexOf(entry.distraction) !== -1;
           var netSlot = hasScore ? (entry.score + (hasPen ? -3 : 0)) : null;
 
           var badge = hasScore
-            ? '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ' + (hasPen ? 'bg-[#fef2f2] text-[#dc2626] border border-[#fecaca]' : 'bg-[#e8f1fd] text-[#2563eb]') + '">'
+            ? '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ' + (hasPen ? 'bg-red-100 text-red-700 border border-red-200' : 'bg-white text-blue-700 border border-blue-200') + '">'
               + (hasPen ? 'Net: ' + netSlot + '/10 (-3)' : 'Score: ' + entry.score + '/10') + '</span>'
-            : '<span class="px-2.5 py-0.5 rounded-full bg-[#f1f5f9] text-[#64748b] text-[10px] font-bold">Not logged</span>';
+            : '<span class="px-2.5 py-0.5 rounded-full bg-white/80 text-slate-600 text-[10px] font-bold">Not logged</span>';
 
           var btns = '';
           for (var n = 1; n <= 10; n++) {
@@ -1357,57 +1251,37 @@
               + tag + (isPen ? ' (-3)' : '') + '</button>';
           }).join('');
 
-          var tm = timers[slot.id];
-          var hh = String(Math.floor(tm.remaining / 3600)).padStart(2, '0');
-          var mm = String(Math.floor((tm.remaining % 3600) / 60)).padStart(2, '0');
-          var ss = String(tm.remaining % 60).padStart(2, '0');
-
-          return '<div class="rd-card p-3.5 space-y-2.5">'
+          return '<div class="slot-card-3d slot-card-' + (sIdx % 4) + ' p-3.5 space-y-2.5">'
             + '<div class="flex items-start justify-between gap-2">'
             + '  <div class="min-w-0">'
             + '    <div class="flex items-center gap-1.5">'
             + '      <h3 class="text-sm font-extrabold text-[#0f172a] truncate">' + slot.name + '</h3>'
-            + '      <button type="button" data-edit-slot="' + slot.id + '" class="px-1.5 py-0.5 rounded bg-[#f1f6fc] hover:bg-[#e0ecfc] text-[10px] font-bold text-[#2563eb] cursor-pointer">Edit</button>'
+            + '      <button type="button" data-edit-slot="' + slot.id + '" class="px-1.5 py-0.5 rounded bg-white/80 hover:bg-white text-[10px] font-bold text-[#2563eb] cursor-pointer">Edit</button>'
             + '    </div>'
-            + '    <div class="text-[11px] font-semibold text-[#64748b]">' + slot.time + '</div>'
+            + '    <div class="text-[11px] font-semibold text-[#475569]">' + slot.time + '</div>'
             + '  </div>'
             + '  <div class="shrink-0">' + badge + '</div>'
             + '</div>'
             + '<div class="grid grid-cols-10 gap-1">' + btns + '</div>'
             + '<div class="flex items-center gap-1.5 overflow-x-auto pb-0.5">' + chips + '</div>'
-            + '<input type="text" data-note-slot="' + slot.id + '" value="' + escapeAttr(entry.note || '') + '" placeholder="Quick note (e.g., 30 PYQs, chapter done)..." class="w-full rounded-xl bg-[#f4f8fd] border border-[#dbe6f4] px-3 py-2 text-xs text-[#0f172a] outline-none focus:border-[#2563eb]" />'
-            + '<div class="flex items-center justify-between gap-2 pt-1 border-t border-[#eef4fb]">'
-            + '  <div class="flex items-center gap-2">'
-            + '    <span id="timer-display-' + slot.id + '" class="font-mono text-xs font-extrabold text-[#0f172a] bg-[#f4f8fd] px-2.5 py-1 rounded-lg border border-[#dbe6f4]">' + hh + ':' + mm + ':' + ss + '</span>'
-            + '    <span class="text-[10px] font-semibold text-[#64748b]">3-Hr Timer</span>'
-            + '  </div>'
-            + '  <div class="flex items-center gap-1.5">'
-            + '    <button type="button" data-timer-toggle="' + slot.id + '" class="px-3 py-1 rounded-lg bg-[#2563eb] text-white text-[11px] font-bold cursor-pointer">' + (tm.running ? 'Pause' : 'Start') + '</button>'
-            + '    <button type="button" data-timer-reset="' + slot.id + '" class="px-2.5 py-1 rounded-lg bg-[#f1f5f9] text-[#334155] text-[11px] font-bold cursor-pointer">Reset</button>'
-            + '  </div>'
-            + '</div>'
             + '</div>';
         }).join('');
       }
 
       function renderEmotionalMatrix(tl) {
-        var rated = tl.list.filter(function (x) { return !!x.battle; });
+        var subList = filterTF(tl.list, battleTF);
         var totalMom = 0, totalMaya = 0;
-        rated.forEach(function (x) {
-          if (x.battle.side === 'mom') totalMom += x.battle.val;
-          else totalMaya += x.battle.val;
+        subList.forEach(function (x) {
+          if (x.battle) {
+            if (x.battle.side === 'mom') totalMom += x.battle.val;
+            else if (x.battle.side === 'maya') totalMaya += x.battle.val;
+          }
         });
         var net = totalMom - totalMaya;
-        document.getElementById('battleNetBadge').textContent = 'Net: ' + (net >= 0 ? '+' : '') + net + ' • ' + rated.length + 'd';
+        document.getElementById('battleNetBadge').textContent = 'Net: ' + (net >= 0 ? '+' : '') + net + ' • ' + subList.length + 'd';
 
-        // 7-Day Rolling Momentum with 6-point gravity floor
-        var last7 = rated.slice(-7);
-        var m7 = MOMENTUM_GRAVITY, my7 = MOMENTUM_GRAVITY;
-        last7.forEach(function (x) {
-          if (x.battle.side === 'mom') m7 += x.battle.val;
-          else my7 += x.battle.val;
-        });
-        var momPct = Math.round((m7 / (m7 + my7)) * 100);
+        var safeSum = totalMom + totalMaya;
+        var momPct = safeSum === 0 ? 50 : Math.max(15, Math.min(85, Math.round((totalMom / safeSum) * 100)));
         var mayaPct = 100 - momPct;
         document.getElementById('momPctLabel').textContent = 'Mom Aura ' + momPct + '%';
         document.getElementById('mayaPctLabel').textContent = 'Maya Shadow ' + mayaPct + '%';
@@ -1419,17 +1293,23 @@
         if (battleChartInstance) { battleChartInstance.destroy(); battleChartInstance = null; }
         var ctx = canvas.getContext('2d');
 
-        var grouped = groupTimelineData(tl.list);
-        var momSeries = grouped.map(function (g) { return Math.max(8, g.mom + 6); });
-        var mayaSeries = grouped.map(function (g) { return Math.max(8, g.maya + 6); });
+        var grouped = groupTimelineData(subList);
+        var runMom = 0, runMaya = 0;
+        var momSeries = [], mayaSeries = [];
+        grouped.forEach(function (g) {
+          runMom += g.mom;
+          runMaya += g.maya;
+          momSeries.push(runMom);
+          mayaSeries.push(runMaya);
+        });
 
         battleChartInstance = new Chart(ctx, {
           type: 'line',
           data: {
             labels: grouped.map(function (g) { return g.label; }),
             datasets: [
-              { label: 'Mom Aura', data: momSeries, borderColor: '#059669', backgroundColor: 'rgba(16,185,129,0.12)', borderWidth: 2.5, tension: 0.35, fill: true, pointRadius: 2.5 },
-              { label: 'Maya Shadow', data: mayaSeries, borderColor: '#dc2626', backgroundColor: 'rgba(239,68,68,0.10)', borderWidth: 2.5, tension: 0.35, fill: true, pointRadius: 2.5 }
+              { label: 'Mom Aura (Cumul.)', data: momSeries, borderColor: '#059669', backgroundColor: 'rgba(16,185,129,0.12)', borderWidth: 2.5, tension: 0.3, fill: true, pointRadius: 2 },
+              { label: 'Maya Shadow (Cumul.)', data: mayaSeries, borderColor: '#dc2626', backgroundColor: 'rgba(239,68,68,0.10)', borderWidth: 2.5, tension: 0.3, fill: true, pointRadius: 2 }
             ]
           },
           options: {
@@ -1452,8 +1332,8 @@
         var trend = document.getElementById('statTrendPill');
         trend.textContent = delta >= 0 ? 'BULLISH' : 'BEARISH';
         trend.className = delta >= 0
-          ? 'px-2.5 py-1 rounded-full bg-[#e8f1fd] text-[#2563eb] text-[10px] font-black uppercase tracking-wider'
-          : 'px-2.5 py-1 rounded-full bg-[#fef2f2] text-[#dc2626] text-[10px] font-black uppercase tracking-wider';
+          ? 'px-2.5 py-1 rounded-full bg-blue-100 text-blue-700 text-[10px] font-black uppercase tracking-wider'
+          : 'px-2.5 py-1 rounded-full bg-rose-100 text-rose-700 text-[10px] font-black uppercase tracking-wider';
 
         document.getElementById('statATH').textContent = tl.ath.toLocaleString();
         document.getElementById('statATL').textContent = tl.atl.toLocaleString();
@@ -1469,15 +1349,6 @@
         renderEmotionalMatrix(tl);
         renderChart(tl);
         renderHeatmap(tl);
-      }
-
-      function filterTF(list, tf) {
-        if (tf === '7D') return list.slice(-7);
-        if (tf === '1M') return list.slice(-30);
-        if (tf === '3M') return list.slice(-90);
-        if (tf === '6M') return list.slice(-180);
-        if (tf === '1Y') return list.slice(-365);
-        return list;
       }
 
       function renderChart(tl) {
@@ -1517,7 +1388,7 @@
           } else {
             var sub = filterTF(tl.list, chartTF);
             var grp = groupTimelineData(sub);
-            titleEl.textContent = 'Cumulative Index (' + chartTF + (sub.length > 120 ? ' • Monthly' : (sub.length > 35 ? ' • Weekly' : '')) + ')';
+            titleEl.textContent = 'Cumulative Index (' + chartTF + ')';
             legendEl.innerHTML = '<span class="px-2 py-0.5 rounded-full bg-[#e8f1fd] text-[#2563eb]">Cumulative</span>';
             chartInstance = new Chart(ctx, {
               type: 'line',
@@ -1532,7 +1403,7 @@
           forecastGrid.classList.add('hidden');
           var dSub = filterTF(tl.list, chartTF === '2Y' ? 'ALL' : chartTF);
           var dGrp = groupTimelineData(dSub);
-          titleEl.textContent = 'Net Score (' + (dSub.length > 120 ? 'Monthly Sum' : (dSub.length > 35 ? 'Weekly Sum' : 'Daily')) + ')';
+          titleEl.textContent = 'Net Score (' + chartTF + ')';
           legendEl.innerHTML = '<span class="px-2 py-0.5 rounded-full bg-[#e8f1fd] text-[#2563eb]">Positive</span><span class="px-2 py-0.5 rounded-full bg-[#fef2f2] text-[#dc2626]">Penalty</span>';
           chartInstance = new Chart(ctx, {
             type: 'bar',
@@ -1568,7 +1439,7 @@
             type: 'bar',
             data: {
               labels: ['Slot 1', 'Slot 2', 'Slot 3', 'Slot 4'],
-              datasets: [{ label: 'Avg Net', data: avgs, backgroundColor: ['#2563eb', '#0284c7', '#4f46e5', '#0d9488'], borderRadius: 10 }]
+              datasets: [{ label: 'Avg Net', data: avgs, backgroundColor: ['#0284c7', '#7c3aed', '#059669', '#d97706'], borderRadius: 10 }]
             },
             options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, max: 10 } } }
           });
@@ -1617,11 +1488,470 @@
         document.getElementById('quotesList').innerHTML = filtered.length
           ? filtered.slice(0, 80).map(function (q) {
               var isSaved = saved.indexOf(q.id) !== -1;
-              return '<div class="rd-card p-3.5 flex items-start justify-between gap-3">'
+              return '<div class="quote-card-grad p-3.5 flex items-start justify-between gap-3">'
                 + '<div class="space-y-2 min-w-0">'
                 + '  <p class="text-xs sm:text-sm font-semibold text-[#0f172a] leading-relaxed">&ldquo;' + q.text + '&rdquo;</p>'
                 + '  <div class="flex items-center gap-2 flex-wrap">'
                 + '    <span class="text-[11px] font-extrabold text-[#b45309]">&mdash; ' + q.author + '</span>'
                 + '    <span class="px-2 py-0.5 rounded-full bg-[#eef4fb] text-[#475569] text-[10px] font-bold">' + q.category + '</span>'
-                
-```
+                + '  </div>'
+                + '</div>'
+                + '<button type="button" data-bookmark="' + q.id + '" class="w-9 h-9 rounded-full border ' + (isSaved ? 'bg-[#fef3c7] border-[#f59e0b] text-[#b45309]' : 'bg-[#f8fafc] border-[#dbe6f4] text-[#64748b]') + ' flex items-center justify-center shrink-0 cursor-pointer">'
+                + (isSaved ? '&#9733;' : '&#9734;')
+                + '</button>'
+                + '</div>';
+            }).join('')
+          : '<div class="rd-card p-6 text-center text-xs font-semibold text-[#64748b]">No matching quotes found.</div>';
+      }
+
+      function renderHistoryTab(tl) {
+        document.getElementById('historyCountBadge').textContent = tl.list.length + ' days';
+        var rev = tl.list.slice().reverse().slice(0, 120);
+        document.getElementById('historyList').innerHTML = rev.length
+          ? rev.map(function (item) {
+              var badge = item.fullSkip
+                ? '<span class="px-2 py-0.5 rounded-full bg-[#fef2f2] text-[#dc2626] text-[10px] font-black">Full Skip (-60)</span>'
+                : (item.missPenalty < 0
+                    ? '<span class="px-2 py-0.5 rounded-full bg-[#fef2f2] text-[#dc2626] text-[10px] font-bold">' + item.missedSlots + ' Missed (' + item.missPenalty + ')</span>'
+                    : '<span class="px-2 py-0.5 rounded-full bg-[#e8f1fd] text-[#2563eb] text-[10px] font-bold">' + item.loggedCount + '/4 Slots</span>');
+              var bTag = '';
+              if (item.battle) {
+                if (item.battle.side === 'mom') bTag = '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">Mom +' + item.battle.val + '</span>';
+                else if (item.battle.side === 'maya') bTag = '<span class="px-2 py-0.5 rounded-full bg-red-100 text-red-800 text-[10px] font-bold">' + (item.battle.auto ? 'Auto Maya -' : 'Maya -') + item.battle.val + '</span>';
+              }
+              return '<button type="button" data-jump-date="' + item.dateKey + '" class="w-full text-left p-3 rounded-xl bg-[#f4f8fd] hover:bg-[#e8f1fd] border border-[#dbe6f4] flex items-center justify-between gap-2 cursor-pointer">'
+                + '<div>'
+                + '  <div class="text-xs font-extrabold text-[#0f172a]">' + formatPrettyDate(item.dateKey) + '</div>'
+                + '  <div class="flex items-center gap-1.5 mt-1 flex-wrap">' + badge + bTag + '</div>'
+                + '</div>'
+                + '<div class="text-right">'
+                + '  <div class="text-sm font-black ' + (item.netScore < 0 ? 'text-[#dc2626]' : 'text-[#2563eb]') + '">' + (item.netScore >= 0 ? '+' : '') + item.netScore + '</div>'
+                + '  <div class="text-[10px] font-semibold text-[#64748b]">IDX ' + item.indexAfter.toLocaleString() + '</div>'
+                + '</div>'
+                + '</button>';
+            }).join('')
+          : '<div class="text-xs text-[#64748b] text-center py-6">No history yet.</div>';
+      }
+
+      function renderAll() {
+        var tl = buildTimeline();
+        renderHeaderAndRank(tl);
+        renderTodayTab();
+        if (activeNav === 'index') renderIndexTab(tl);
+        renderQuotesTab();
+        renderHistoryTab(tl);
+      }
+
+      function switchNav(nav) {
+        activeNav = nav;
+        ['today', 'index', 'quotes', 'history'].forEach(function (t) {
+          document.getElementById('tab-' + t).classList.toggle('hidden', t !== nav);
+        });
+        document.querySelectorAll('[data-nav]').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-nav') === nav);
+        });
+        if (nav === 'index') setTimeout(function () { renderIndexTab(buildTimeline()); }, 30);
+      }
+      document.querySelectorAll('[data-nav]').forEach(function (btn) {
+        btn.addEventListener('click', function () { switchNav(btn.getAttribute('data-nav')); });
+      });
+
+      document.getElementById('prevDayBtn').addEventListener('click', function () {
+        if (selectedDate <= LOCKED_START_DATE) return;
+        selectedDate = addDays(selectedDate, -1);
+        quoteIdx = Math.abs(dayIndexFromStart(selectedDate)) % getAllQuotes().length;
+        renderAll();
+      });
+      document.getElementById('nextDayBtn').addEventListener('click', function () {
+        selectedDate = addDays(selectedDate, 1);
+        quoteIdx = Math.abs(dayIndexFromStart(selectedDate)) % getAllQuotes().length;
+        renderAll();
+      });
+
+      // Photo Uploads for Mom and Maya
+      function handlePicUpload(inputEl, key) {
+        inputEl.addEventListener('change', function (e) {
+          var file = e.target.files && e.target.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            if (!state.pics) state.pics = {};
+            state.pics[key] = ev.target.result;
+            saveState(state);
+            renderPics();
+            showToast((key === 'mom' ? 'Mom' : 'Maya') + ' photo updated!');
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+      handlePicUpload(document.getElementById('momPicInput'), 'mom');
+      handlePicUpload(document.getElementById('mayaPicInput'), 'maya');
+
+      // Unified Battle Button Clicks (-4 to 0 to +4)
+      document.getElementById('unifiedBattleBtns').addEventListener('click', function (e) {
+        var bb = e.target.closest('[data-bval]');
+        if (!bb) return;
+        var raw = Number(bb.getAttribute('data-bval'));
+        if (!state.battles) state.battles = {};
+        if (raw > 0) state.battles[selectedDate] = { side: 'mom', val: raw, auto: false };
+        else if (raw < 0) state.battles[selectedDate] = { side: 'maya', val: Math.abs(raw), auto: false };
+        else state.battles[selectedDate] = { side: 'neutral', val: 0, auto: false };
+        saveState(state);
+        renderAll();
+        showToast(raw > 0 ? '🌿 Mom +' + raw : (raw < 0 ? '🔥 Maya ' + raw : '0 (Neutral)'));
+      });
+
+      document.getElementById('slotsContainer').addEventListener('click', function (e) {
+        var sBtn = e.target.closest('[data-score]');
+        if (sBtn) {
+          var sid = sBtn.getAttribute('data-slot');
+          var val = Number(sBtn.getAttribute('data-score'));
+          if (!state.days[selectedDate]) state.days[selectedDate] = {};
+          if (!state.days[selectedDate][sid]) state.days[selectedDate][sid] = { score: val, distraction: 'None' };
+          else state.days[selectedDate][sid].score = (state.days[selectedDate][sid].score === val ? null : val);
+          if (state.days[selectedDate][sid].score !== null) spawnEmojiPopup(val);
+          saveState(state);
+          renderAll();
+          return;
+        }
+        var tBtn = e.target.closest('[data-tag]');
+        if (tBtn) {
+          var sid2 = tBtn.getAttribute('data-slot');
+          var tag = tBtn.getAttribute('data-tag');
+          if (!state.days[selectedDate]) state.days[selectedDate] = {};
+          if (!state.days[selectedDate][sid2]) state.days[selectedDate][sid2] = { score: null, distraction: tag };
+          else state.days[selectedDate][sid2].distraction = tag;
+          saveState(state);
+          renderAll();
+          if (PENALTY_TAGS.indexOf(tag) !== -1) showToast(tag + ' selected: -3 penalty');
+          return;
+        }
+        var eBtn = e.target.closest('[data-edit-slot]');
+        if (eBtn) {
+          editingSlotId = eBtn.getAttribute('data-edit-slot');
+          var slotObj = state.slots.find(function (s) { return s.id === editingSlotId; });
+          if (slotObj) {
+            document.getElementById('editSlotNameInput').value = slotObj.name;
+            document.getElementById('editSlotTimeInput').value = slotObj.time;
+            document.getElementById('editSlotModal').classList.remove('hidden');
+          }
+        }
+      });
+
+      document.getElementById('cancelEditSlotBtn').addEventListener('click', function () {
+        document.getElementById('editSlotModal').classList.add('hidden');
+      });
+      document.getElementById('saveEditSlotBtn').addEventListener('click', function () {
+        var name = document.getElementById('editSlotNameInput').value.trim();
+        var time = document.getElementById('editSlotTimeInput').value.trim();
+        var slotObj = state.slots.find(function (s) { return s.id === editingSlotId; });
+        if (slotObj && name) {
+          slotObj.name = name;
+          slotObj.time = time || slotObj.time;
+          saveState(state);
+          renderAll();
+          showToast('Slot updated!');
+        }
+        document.getElementById('editSlotModal').classList.add('hidden');
+      });
+
+      // Battle Chart Timeframe Buttons
+      document.querySelectorAll('[data-btf]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          battleTF = btn.getAttribute('data-btf');
+          document.querySelectorAll('[data-btf]').forEach(function (b) {
+            b.classList.toggle('active', b.getAttribute('data-btf') === battleTF);
+          });
+          renderEmotionalMatrix(buildTimeline());
+        });
+      });
+
+      document.querySelectorAll('[data-chart-mode]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          chartMode = btn.getAttribute('data-chart-mode');
+          document.querySelectorAll('[data-chart-mode]').forEach(function (b) {
+            b.classList.toggle('active', b.getAttribute('data-chart-mode') === chartMode);
+          });
+          renderIndexTab(buildTimeline());
+        });
+      });
+      document.querySelectorAll('[data-tf]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          chartTF = btn.getAttribute('data-tf');
+          document.querySelectorAll('[data-tf]').forEach(function (b) {
+            b.classList.toggle('active', b.getAttribute('data-tf') === chartTF);
+          });
+          renderIndexTab(buildTimeline());
+        });
+      });
+
+      document.body.addEventListener('click', function (e) {
+        var jb = e.target.closest('[data-jump-date]');
+        if (!jb) return;
+        selectedDate = jb.getAttribute('data-jump-date');
+        switchNav('today');
+        renderAll();
+      });
+
+      // Daily Resolve buttons
+      document.getElementById('resolveNextBtn').addEventListener('click', function () {
+        if (resolvePos >= resolveOrder.length - 1) shuffleResolve();
+        showResolve(resolvePos + 1);
+      });
+      document.getElementById('resolvePrevBtn').addEventListener('click', function () {
+        if (resolvePos > 0) showResolve(resolvePos - 1);
+      });
+      document.getElementById('resolveSurpriseBtn').addEventListener('click', function () {
+        var r = Math.floor(Math.random() * RESOLVE_QUOTES.length);
+        var p = resolveOrder.indexOf(r);
+        showResolve(p >= 0 ? p : 0);
+      });
+      document.getElementById('resolveCopyBtn').addEventListener('click', function () {
+        var item = RESOLVE_QUOTES[resolveOrder[resolvePos]];
+        copyTextToClipboard('“' + item.q + '” — ' + item.a, function (ok) { showToast(ok ? 'Quote copied!' : 'Copy failed.'); });
+      });
+
+      document.getElementById('bannerNextQuoteBtn').addEventListener('click', function () {
+        quoteIdx = (quoteIdx + 1) % getAllQuotes().length;
+        renderQuotesTab();
+      });
+      document.getElementById('randomQuoteBtn').addEventListener('click', function () {
+        quoteIdx = Math.floor(Math.random() * getAllQuotes().length);
+        renderQuotesTab();
+        showToast('Updated daily banner quote!');
+      });
+      document.getElementById('quoteSearchInput').addEventListener('input', function (e) {
+        quoteSearch = e.target.value || '';
+        renderQuotesTab();
+      });
+      document.getElementById('quoteCategoryChips').addEventListener('click', function (e) {
+        var cb = e.target.closest('[data-qcat]');
+        if (!cb) return;
+        activeQuoteCat = cb.getAttribute('data-qcat');
+        renderQuotesTab();
+      });
+      document.getElementById('quotesList').addEventListener('click', function (e) {
+        var bm = e.target.closest('[data-bookmark]');
+        if (!bm) return;
+        var id = bm.getAttribute('data-bookmark');
+        if (!state.savedQuoteIds) state.savedQuoteIds = [];
+        var idx = state.savedQuoteIds.indexOf(id);
+        if (idx === -1) { state.savedQuoteIds.push(id); showToast('Saved to ★ Saved'); }
+        else { state.savedQuoteIds.splice(idx, 1); showToast('Removed from Saved'); }
+        saveState(state);
+        renderQuotesTab();
+      });
+      document.getElementById('addQuoteBtn').addEventListener('click', function () {
+        var text = document.getElementById('customQuoteInput').value.trim();
+        var author = document.getElementById('customAuthorInput').value.trim() || 'Personal';
+        if (!text) return;
+        if (!state.customQuotes) state.customQuotes = [];
+        state.customQuotes.unshift({ id: 'c_' + Date.now(), text: text, author: author, category: 'Discipline' });
+        document.getElementById('customQuoteInput').value = '';
+        document.getElementById('customAuthorInput').value = '';
+        quoteIdx = 0;
+        saveState(state);
+        renderQuotesTab();
+        showToast('Custom quote added!');
+      });
+
+      // Demo Data (30 Days)
+      document.getElementById('loadDemoBtn').addEventListener('click', function () {
+        state.days = {};
+        state.battles = {};
+        for (var i = 0; i < 30; i++) {
+          var k = addDays(LOCKED_START_DATE, i);
+          if (i === 9 || i === 22) {
+            state.days[k] = {};
+            state.battles[k] = { side: 'maya', val: 4, auto: false };
+            continue;
+          }
+          var base = (i % 3 !== 1) ? 8 : 6;
+          state.days[k] = {
+            slot1: { score: Math.min(10, base + (i % 3)), distraction: 'None' },
+            slot2: { score: Math.min(10, base + ((i + 1) % 2)), distraction: i % 5 === 2 ? 'YouTube' : 'None' },
+            slot3: { score: Math.max(5, base - (i % 2)), distraction: i % 7 === 3 ? 'Twitter/X' : 'None' },
+            slot4: { score: Math.min(10, base + ((i + 2) % 3)), distraction: i % 6 === 4 ? 'Overthinking' : 'None' }
+          };
+          var isMom = Math.sin(i * 0.45) >= -0.2;
+          state.battles[k] = { side: isMom ? 'mom' : 'maya', val: 1 + (i % 4), auto: false };
+        }
+        selectedDate = LOCKED_START_DATE;
+        saveState(state);
+        renderAll();
+        showToast('30 demo days loaded!');
+      });
+
+      // Demo Data (2 Years - 730 Days)
+      document.getElementById('loadDemo2YBtn').addEventListener('click', function () {
+        state.days = {};
+        state.battles = {};
+        for (var i = 0; i < 730; i++) {
+          var k = addDays(LOCKED_START_DATE, i);
+          var wave = Math.sin(i / 28);
+          if (i % 19 === 0 && wave < -0.1) {
+            state.days[k] = {};
+            state.battles[k] = { side: 'maya', val: 4, auto: false };
+            continue;
+          }
+          var base = wave > 0.2 ? 8 : (wave < -0.3 ? 5 : 7);
+          state.days[k] = {
+            slot1: { score: Math.min(10, base + (i % 3)), distraction: 'None' },
+            slot2: { score: Math.min(10, base + ((i + 1) % 2)), distraction: (wave < 0 && i % 4 === 0) ? 'YouTube' : 'None' },
+            slot3: { score: Math.max(4, base - (i % 2)), distraction: (wave < -0.2 && i % 3 === 0) ? 'Twitter/X' : 'None' },
+            slot4: { score: Math.min(10, base + ((i + 2) % 2)), distraction: 'None' }
+          };
+          var momWins = (wave + (Math.random() - 0.5) * 0.6) >= 0;
+          state.battles[k] = { side: momWins ? 'mom' : 'maya', val: 1 + (i % 4), auto: false };
+        }
+        selectedDate = LOCKED_START_DATE;
+        chartTF = 'ALL';
+        battleTF = 'ALL';
+        saveState(state);
+        switchNav('index');
+        renderAll();
+        showToast('2-Year (730d) Demo Data loaded!');
+      });
+
+      // App HTML Code Button
+      document.getElementById('viewHtmlCodeBtn').addEventListener('click', function () {
+        var fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        document.getElementById('copyModalTitle').textContent = 'App HTML Code (Copy for GitHub/WebIntoApp)';
+        document.getElementById('copyCodeTextarea').value = fullHtml;
+        document.getElementById('copyCodeModal').classList.remove('hidden');
+      });
+
+      function copyTextToClipboard(text, onDone) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { onDone(true); }).catch(function () { fallbackCopy(text, onDone); });
+        } else {
+          fallbackCopy(text, onDone);
+        }
+      }
+      function fallbackCopy(text, onDone) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        onDone(ok);
+      }
+
+      document.getElementById('exportJsonBtn').addEventListener('click', function () {
+        var jsonStr = JSON.stringify(state, null, 2);
+        copyTextToClipboard(jsonStr, function (ok) {
+          document.getElementById('copyModalTitle').textContent = 'Backup JSON Data (Auto-Copied)';
+          document.getElementById('copyCodeTextarea').value = jsonStr;
+          document.getElementById('copyCodeModal').classList.remove('hidden');
+          showToast(ok ? 'JSON copied!' : 'Select & copy JSON below.');
+        });
+      });
+
+      function restoreFromJsonText(rawText) {
+        try {
+          var parsed = JSON.parse(rawText);
+          if (parsed && typeof parsed === 'object' && parsed.days) {
+            state = Object.assign(defaultState(), parsed);
+            if (!state.battles) state.battles = {};
+            if (!state.pics) state.pics = { mom: null, maya: null };
+            saveState(state);
+            renderAll();
+            showToast('Backup restored!');
+            return true;
+          }
+          showToast('Invalid JSON backup structure.');
+        } catch (err) {
+          showToast('Could not parse JSON.');
+        }
+        return false;
+      }
+
+      document.getElementById('openPasteJsonBtn').addEventListener('click', function () {
+        document.getElementById('pasteJsonTextarea').value = '';
+        document.getElementById('pasteJsonModal').classList.remove('hidden');
+      });
+      document.getElementById('closePasteJsonBtn').addEventListener('click', function () {
+        document.getElementById('pasteJsonModal').classList.add('hidden');
+      });
+      document.getElementById('applyPasteJsonBtn').addEventListener('click', function () {
+        var txt = document.getElementById('pasteJsonTextarea').value.trim();
+        if (!txt) { showToast('Paste JSON first.'); return; }
+        if (restoreFromJsonText(txt)) document.getElementById('pasteJsonModal').classList.add('hidden');
+      });
+
+      document.getElementById('closeCopyCodeBtn').addEventListener('click', function () {
+        document.getElementById('copyCodeModal').classList.add('hidden');
+      });
+      document.getElementById('selectCopyCodeBtn').addEventListener('click', function () {
+        var ta = document.getElementById('copyCodeTextarea');
+        copyTextToClipboard(ta.value, function (ok) {
+          showToast(ok ? 'Copied to clipboard!' : 'Long-press & copy manually.');
+        });
+      });
+
+      var REALITY_STEPS = [
+        {
+          badge: 'REALITY CHECK 1/3 • YOUR WIFE',
+          title: 'Your Future With Your Wife',
+          body: "One day you will look into your wife's eyes knowing you traded her peace, security, and pride for 10-minute dopamine distractions.",
+          sub: 'Read that again. Cheap scrolling today becomes quiet regret at your own dinner table.',
+          btn: 'OK (1/3) — Next Reality Check'
+        },
+        {
+          badge: 'REALITY CHECK 2/3 • YOUR MOTHER',
+          title: "Your Mother's Sacrifices",
+          body: 'Your mother quietly sacrificed her own comfort hoping to see you stand tall—do not make her spend her later years watching you stay stuck in excuses.',
+          sub: 'Every unlogged 3-hour slot is a promise broken to the woman who believed in you first.',
+          btn: 'OK (2/3) — Next Reality Check'
+        },
+        {
+          badge: 'REALITY CHECK 3/3 • YOUR DREAMS',
+          title: 'Your Own Dreams Dying Slowly',
+          body: 'Five years from now, the person who lived your dream life will be someone who simply refused to quit during these exact 3-hour blocks.',
+          sub: 'Only click OK if you accept walking away from the man you promised to become.',
+          btn: 'OK (3/3) — Proceed'
+        }
+      ];
+
+      function renderRealityStep() {
+        var step = REALITY_STEPS[realityStep];
+        document.getElementById('realityBadge').textContent = step.badge;
+        document.getElementById('realityTitle').textContent = step.title;
+        document.getElementById('realityBody').textContent = step.body;
+        document.getElementById('realitySub').textContent = step.sub;
+        document.getElementById('realityProceedBtn').textContent = step.btn;
+        var dots = document.getElementById('realityDots').children;
+        for (var i = 0; i < 3; i++) {
+          dots[i].className = 'w-2.5 h-2.5 rounded-full ' + (i <= realityStep ? 'bg-[#dc2626]' : 'bg-[#d6ccb0]');
+        }
+      }
+
+      document.getElementById('openResetBtn').addEventListener('click', function () {
+        realityStep = 0;
+        renderRealityStep();
+        document.getElementById('realityModal').classList.remove('hidden');
+      });
+      document.getElementById('realityCancelBtn').addEventListener('click', function () {
+        document.getElementById('realityModal').classList.add('hidden');
+        showToast('Good decision. Your data is safe.');
+      });
+      document.getElementById('realityProceedBtn').addEventListener('click', function () {
+        if (realityStep < 2) { realityStep++; renderRealityStep(); return; }
+        state = defaultState();
+        selectedDate = LOCKED_START_DATE;
+        saveState(state);
+        document.getElementById('realityModal').classList.add('hidden');
+        renderAll();
+        showToast('All data has been reset.');
+      });
+
+      shuffleResolve();
+      showResolve(0);
+      window.addEventListener('load', renderAll);
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
