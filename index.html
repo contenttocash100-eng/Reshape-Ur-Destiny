@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -168,13 +168,6 @@
       filter: drop-shadow(0 8px 16px rgba(0,0,0,0.2));
     }
 
-    /* Dual-Tone Battle Arena Card (Light Red -> Pale Yellow -> Light Green) */
-    .battle-arena-dual {
-      background: linear-gradient(90deg, #fef2f2 0%, #fefce8 50%, #ecfdf5 100%);
-      border: 1.5px solid #fde68a;
-      box-shadow: 0 5px 0 #fcd34d, 0 10px 22px rgba(245, 158, 11, 0.14);
-    }
-
     .chip-btn {
       padding: 0.36rem 0.78rem;
       border-radius: 999px;
@@ -202,26 +195,24 @@
       color: #ffffff;
     }
 
-    /* Light Pastel Colorful Bottom Nav Buttons */
     .nav-btn {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 2px;
       padding: 0.45rem 0.25rem;
-      border-radius: 0.9rem;
+      border-radius: 0.85rem;
       font-size: 0.68rem;
-      font-weight: 800;
+      font-weight: 700;
       color: #64748b;
       cursor: pointer;
       transition: all 0.15s ease;
     }
-    .nav-btn[data-nav="today"].active { background: #e0f2fe; color: #0284c7; }
-    .nav-btn[data-nav="index"].active { background: #dcfce7; color: #16a34a; }
-    .nav-btn[data-nav="quotes"].active { background: #fef3c7; color: #d97706; }
-    .nav-btn[data-nav="history"].active { background: #f3e8ff; color: #7c3aed; }
-
+    .nav-btn.active {
+      background: #e0e7ff;
+      color: #2563eb;
+    }
     .tf-btn {
       padding: 0.34rem 0.58rem;
       border-radius: 0.6rem;
@@ -387,41 +378,41 @@
       </div>
 
       <!-- Date Selector -->
-      <div class="rd-card p-2.5 flex items-center justify-between gap-2 border-indigo-200 bg-gradient-to-r from-indigo-50/60 via-white to-indigo-50/60 shadow-[0_3px_0_#c7d2fe]">
-        <button id="prevDayBtn" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-indigo-50 border border-indigo-200 text-xs font-extrabold text-[#0f172a] shadow-[0_2px_0_#c7d2fe] active:translate-y-0.5 disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer" disabled>
+      <div class="rd-card p-2.5 flex items-center justify-between gap-2">
+        <button id="prevDayBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#f1f5f9] hover:bg-[#e2e8f0] border border-[#cbd5e1] text-xs font-extrabold text-[#0f172a] shadow-[0_2px_0_#cbd5e1] active:translate-y-0.5 disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer" disabled>
           ← Prev
         </button>
         <div class="text-center min-w-0">
           <div id="selectedDateLabel" class="text-sm font-extrabold text-[#0f172a]">19 Dec 2026</div>
           <div id="selectedDateSub" class="text-[10px] font-bold text-[#2563eb]">Start Day • 0/4 Logged</div>
         </div>
-        <button id="nextDayBtn" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-indigo-50 border border-indigo-200 text-xs font-extrabold text-[#0f172a] shadow-[0_2px_0_#c7d2fe] active:translate-y-0.5 cursor-pointer">
+        <button id="nextDayBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#f1f5f9] hover:bg-[#e2e8f0] border border-[#cbd5e1] text-xs font-extrabold text-[#0f172a] shadow-[0_2px_0_#cbd5e1] active:translate-y-0.5 cursor-pointer">
           Next →
         </button>
       </div>
 
-      <!-- Day Summary KPIs (3D Pastel) -->
+      <!-- Day Summary KPIs -->
       <div class="grid grid-cols-3 gap-2">
-        <div class="rounded-2xl p-2.5 text-center bg-gradient-to-br from-sky-50 to-indigo-50 border border-sky-200 shadow-[0_3px_0_#bae6fd]">
-          <div class="text-[10px] font-bold text-sky-700 uppercase">Raw Score</div>
+        <div class="rd-card p-2.5 text-center">
+          <div class="text-[10px] font-bold text-[#64748b] uppercase">Raw Score</div>
           <div id="dayRawScore" class="text-base font-black text-[#0f172a]">0/40</div>
         </div>
-        <div class="rounded-2xl p-2.5 text-center bg-gradient-to-br from-rose-50 to-red-50 border border-rose-200 shadow-[0_3px_0_#fecdd3]">
-          <div class="text-[10px] font-bold text-rose-700 uppercase">Penalties</div>
+        <div class="rd-card p-2.5 text-center">
+          <div class="text-[10px] font-bold text-[#64748b] uppercase">Penalties</div>
           <div id="dayPenaltyScore" class="text-base font-black text-[#dc2626]">0</div>
         </div>
-        <div class="rounded-2xl p-2.5 text-center bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-200 shadow-[0_3px_0_#a7f3d0]">
-          <div class="text-[10px] font-bold text-emerald-700 uppercase">Day Net</div>
-          <div id="dayNetScore" class="text-base font-black text-[#059669]">0</div>
+        <div class="rd-card p-2.5 text-center">
+          <div class="text-[10px] font-bold text-[#64748b] uppercase">Day Net</div>
+          <div id="dayNetScore" class="text-base font-black text-[#2563eb]">0</div>
         </div>
       </div>
 
       <!-- 4x 3D Colorful Pastel Animated Study Slots -->
       <div id="slotsContainer" class="space-y-3.5"></div>
 
-      <!-- ==================== DUAL-TONE TUG-OF-WAR BATTLE ARENA (BOTTOM) ==================== -->
-      <div class="rd-card battle-arena-dual p-3.5 space-y-3">
-        <!-- Row 1: Larger Maya & Mom Photos + Animated Tug-of-War Bar (7-day rolling, no label) -->
+      <!-- ==================== CLEAN TUG-OF-WAR BATTLE ARENA (BOTTOM) ==================== -->
+      <div class="rd-card p-3.5 space-y-3 border-amber-300/80 bg-gradient-to-br from-white via-[#fffbeb]/80 to-[#f8fafc] shadow-md">
+        <!-- Row 1: Larger Maya & Mom Photos + Animated Tug-of-War Bar -->
         <div class="flex items-center gap-3">
           <!-- Maya Photo (LEFT) -->
           <label class="cursor-pointer shrink-0 flex flex-col items-center gap-1" title="Upload Maya Pic">
@@ -436,7 +427,7 @@
           <div class="flex-1 space-y-1.5 min-w-0">
             <div class="flex items-center justify-between text-[10px] font-black">
               <span id="arenaMayaPct" class="text-red-700">50%</span>
-              <span id="todayBattleBadge" class="px-2 py-0.5 rounded-full bg-white/90 text-slate-600 text-[9px] font-black border border-slate-200">0 (Neutral)</span>
+              <span id="todayBattleBadge" class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[9px] font-black">0 (Neutral)</span>
               <span id="arenaMomPct" class="text-emerald-700">50%</span>
             </div>
             <div class="w-full h-5 rounded-full overflow-hidden flex bg-slate-200 border border-slate-300 shadow-inner">
@@ -473,49 +464,49 @@
 
     <!-- ==================== TAB 2: INDEX ==================== -->
     <section id="tab-index" class="space-y-3.5 hidden">
-      <div class="rd-card p-4 space-y-3 bg-gradient-to-br from-white via-indigo-50/40 to-sky-50/40 border-indigo-200 shadow-[0_4px_0_#c7d2fe]">
+      <div class="rd-card p-4 space-y-3">
         <div class="flex items-start justify-between gap-2">
           <div>
             <div class="flex items-center gap-2">
-              <span class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-700">Reshape ur Destiny</span>
-              <span class="px-2 py-0.5 rounded bg-indigo-100 border border-indigo-200 text-[9px] font-extrabold text-indigo-700">BASE 1000</span>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#64748b]">Reshape ur Destiny</span>
+              <span class="px-2 py-0.5 rounded bg-[#f1f6fc] border border-[#dbe6f4] text-[9px] font-extrabold text-[#475569]">BASE 1000</span>
             </div>
             <div class="flex items-baseline gap-2 mt-1">
               <span id="statIndexValue" class="text-3xl font-black text-[#0f172a]">1,000</span>
               <span id="statIndexDelta" class="text-xs font-extrabold text-[#2563eb]">0 (0.00%)</span>
             </div>
           </div>
-          <span id="statTrendPill" class="px-2.5 py-1 rounded-full bg-blue-100 text-blue-700 text-[10px] font-black uppercase tracking-wider">BULLISH</span>
+          <span id="statTrendPill" class="px-2.5 py-1 rounded-full bg-[#e8f1fd] text-[#2563eb] text-[10px] font-black uppercase tracking-wider">BULLISH</span>
         </div>
 
-        <div class="grid grid-cols-4 gap-2 pt-2 border-t border-indigo-100">
-          <div class="rounded-xl p-2 text-center bg-gradient-to-br from-blue-50 to-sky-50 border border-blue-200 shadow-[0_2px_0_#bfdbfe]">
-            <div class="text-[9px] font-bold text-blue-700">Best (ATH)</div>
-            <div id="statATH" class="text-xs sm:text-sm font-black text-blue-700">1,000</div>
+        <div class="grid grid-cols-4 gap-2 pt-2 border-t border-[#e8f0fa]">
+          <div class="text-center">
+            <div class="text-[10px] font-bold text-[#64748b]">Best (ATH)</div>
+            <div id="statATH" class="text-xs sm:text-sm font-black text-[#2563eb]">1,000</div>
           </div>
-          <div class="rounded-xl p-2 text-center bg-gradient-to-br from-rose-50 to-red-50 border border-rose-200 shadow-[0_2px_0_#fecdd3]">
-            <div class="text-[9px] font-bold text-rose-700">Lowest (ATL)</div>
-            <div id="statATL" class="text-xs sm:text-sm font-black text-rose-700">1,000</div>
+          <div class="text-center">
+            <div class="text-[10px] font-bold text-[#64748b]">Lowest (ATL)</div>
+            <div id="statATL" class="text-xs sm:text-sm font-black text-[#dc2626]">1,000</div>
           </div>
-          <div class="rounded-xl p-2 text-center bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 shadow-[0_2px_0_#fde68a]">
-            <div class="text-[9px] font-bold text-amber-700">Max Drop</div>
-            <div id="statMaxDD" class="text-xs sm:text-sm font-black text-amber-700">-0</div>
+          <div class="text-center">
+            <div class="text-[10px] font-bold text-[#64748b]">Max Drop</div>
+            <div id="statMaxDD" class="text-xs sm:text-sm font-black text-[#dc2626]">-0</div>
           </div>
-          <div class="rounded-xl p-2 text-center bg-gradient-to-br from-violet-50 to-purple-50 border border-violet-200 shadow-[0_2px_0_#ddd6fe]">
-            <div class="text-[9px] font-bold text-violet-700">7-Day Avg</div>
-            <div id="stat7DMA" class="text-xs sm:text-sm font-black text-violet-700">1,000</div>
+          <div class="text-center">
+            <div class="text-[10px] font-bold text-[#64748b]">7-Day Avg</div>
+            <div id="stat7DMA" class="text-xs sm:text-sm font-black text-[#0f172a]">1,000</div>
           </div>
         </div>
       </div>
 
       <!-- CUMULATIVE 2-LINE MOM AURA vs MAYA SHADOW CHART WITH TIMEFRAMES -->
-      <div class="rd-card p-3.5 space-y-3 border-emerald-200/80 shadow-[0_4px_0_#bbf7d0]">
+      <div class="rd-card p-3.5 space-y-3">
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <div>
             <h2 class="text-xs sm:text-sm font-extrabold text-[#0f172a]">Mom Aura vs. Maya Shadow</h2>
             <p class="text-[10px] font-semibold text-[#64748b]">Cumulative Long-Term War Curve</p>
           </div>
-          <span id="battleNetBadge" class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-black">Net: 0 • 0d</span>
+          <span id="battleNetBadge" class="px-2.5 py-1 rounded-full bg-[#f1f5f9] text-[#0f172a] text-[10px] font-black">Net: 0 • 0d</span>
         </div>
 
         <!-- Battle Chart Timeframe Buttons (1M, 3M, 6M, 1Y, 2Y, ALL) -->
@@ -575,12 +566,12 @@
         </div>
 
         <div id="forecastSummaryGrid" class="grid grid-cols-2 gap-2.5 pt-1">
-          <div class="p-3 rounded-xl bg-gradient-to-br from-amber-50 to-yellow-50 border border-amber-200 shadow-[0_3px_0_#fde68a]">
+          <div class="p-3 rounded-xl bg-[#fff8eb] border border-[#fde68a]">
             <div class="text-[10px] font-bold text-amber-800">In 2 Yrs (Current Pace)</div>
             <div id="projCurrentVal" class="text-lg font-black text-amber-700 mt-0.5">1,000</div>
             <div id="projCurrentPace" class="text-[10px] font-semibold text-amber-800">Pace: +0.0/day</div>
           </div>
-          <div class="p-3 rounded-xl bg-gradient-to-br from-sky-50 to-indigo-50 border border-sky-200 shadow-[0_3px_0_#bae6fd]">
+          <div class="p-3 rounded-xl bg-[#eef5ff] border border-[#bfdbfe]">
             <div class="text-[10px] font-bold text-[#1d4ed8]">In 2 Yrs (8/10 Target)</div>
             <div id="projTargetVal" class="text-lg font-black text-[#2563eb] mt-0.5">24,360</div>
             <div class="text-[10px] font-semibold text-[#1e40af]">Target: +32/day (fixed)</div>
@@ -684,23 +675,23 @@
     </section>
   </main>
 
-  <!-- ==================== LIGHT PASTEL COLORFUL BOTTOM NAVIGATION ==================== -->
+  <!-- ==================== FIXED BOTTOM NAVIGATION ==================== -->
   <nav class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#cbd5e1]">
     <div class="max-w-2xl mx-auto px-2 py-1.5 grid grid-cols-4 gap-1">
       <button type="button" data-nav="today" class="nav-btn active">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
         <span>Today</span>
       </button>
       <button type="button" data-nav="index" class="nav-btn">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M14 7h7v7"></path></svg>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M14 7h7v7"></path></svg>
         <span>Index</span>
       </button>
       <button type="button" data-nav="quotes" class="nav-btn">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
         <span>Quotes</span>
       </button>
       <button type="button" data-nav="history" class="nav-btn">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
         <span>History</span>
       </button>
     </div>
@@ -807,31 +798,580 @@
         { id: 'slot4', name: 'Slot 4 • Evening Rev', time: '06:00 PM - 09:00 PM • 3 hrs' }
       ];
 
-      var QUOTE_CATEGORIES = ['All', 'Resolve', 'Odyssey/Greek', 'Napoleon/Strategy', 'Stoics', 'Indian Wisdom', 'Discipline', '★ Saved'];
+      var QUOTE_CATEGORIES = ["All", "Resolve", "Stoic", "Warrior", "Philosopher", "Strategist", "Thinker", "Athlete", "Poet", "Proverb", "Odyssey/Greek", "Napoleon/Strategy", "Stoics", "Indian Wisdom", "Discipline", "★ Saved"];
 
       var DEFAULT_QUOTES = [
-        { id: 'q1', text: "There is a time for many words, and there is also a time for sleep.", author: "Homer (Odyssey)", category: "Odyssey/Greek" },
-        { id: 'q2', text: "Endure, my heart; you have endured worse than this.", author: "Odysseus", category: "Odyssey/Greek" },
-        { id: 'q3', text: "Command yourself before you dare to command the ranks.", author: "Agamemnon (Iliad)", category: "Odyssey/Greek" },
-        { id: 'q4', text: "No man will hurry me to my fate against my destiny.", author: "Hector (Iliad)", category: "Odyssey/Greek" },
-        { id: 'q5', text: "He who sweats more in training bleeds less in war.", author: "Leonidas of Sparta", category: "Odyssey/Greek" },
-        { id: 'q6', text: "There is nothing impossible to him who will try.", author: "Alexander the Great", category: "Odyssey/Greek" },
-        { id: 'q7', text: "Character is destiny.", author: "Heraclitus", category: "Odyssey/Greek" },
-        { id: 'q8', text: "The unexamined life is not worth living.", author: "Socrates", category: "Odyssey/Greek" },
-        { id: 'q9', text: "The first and greatest victory is to conquer yourself.", author: "Plato", category: "Odyssey/Greek" },
-        { id: 'q10', text: "Excellence is never an accident; it is a habit.", author: "Aristotle", category: "Odyssey/Greek" },
-        { id: 'q13', text: "Victory belongs to the most persevering.", author: "Napoleon Bonaparte", category: "Napoleon/Strategy" },
-        { id: 'q14', text: "Impossible is a word to be found only in the dictionary of fools.", author: "Napoleon Bonaparte", category: "Napoleon/Strategy" },
-        { id: 'q15', text: "Take time to deliberate, but when the time for action arrives, stop thinking and go in.", author: "Napoleon Bonaparte", category: "Napoleon/Strategy" },
-        { id: 'q17', text: "Victorious warriors win first and then go to war.", author: "Sun Tzu", category: "Napoleon/Strategy" },
-        { id: 'q24', text: "You have power over your mind—not outside events.", author: "Marcus Aurelius", category: "Stoics" },
-        { id: 'q25', text: "The impediment to action advances action.", author: "Marcus Aurelius", category: "Stoics" },
-        { id: 'q29', text: "We suffer more often in imagination than in reality.", author: "Seneca", category: "Stoics" },
-        { id: 'q38', text: "You have the right to work, but never to the fruit of work.", author: "Bhagavad Gita", category: "Indian Wisdom" },
-        { id: 'q41', text: "Arise, awake, and stop not until the goal is reached.", author: "Swami Vivekananda", category: "Indian Wisdom" },
-        { id: 'q44', text: "Once you start working on something, don't be afraid of failure.", author: "Chanakya", category: "Indian Wisdom" },
-        { id: 'q47', text: "Discipline is the bridge between goals and accomplishment.", author: "Jim Rohn", category: "Discipline" },
-        { id: 'q56', text: "Fall seven times and stand up eight.", author: "Japanese Proverb", category: "Discipline" }
+        { id: "q1", text: "There is a time for many words, and there is also a time for sleep.", author: "Homer (Odyssey)", category: "Odyssey/Greek" },
+        { id: "q2", text: "Endure, my heart; you have endured worse than this.", author: "Odysseus", category: "Odyssey/Greek" },
+        { id: "q3", text: "Command yourself before you dare to command the ranks.", author: "Agamemnon (Iliad)", category: "Odyssey/Greek" },
+        { id: "q4", text: "No man will hurry me to my fate against my destiny.", author: "Hector (Iliad)", category: "Odyssey/Greek" },
+        { id: "q5", text: "He who sweats more in training bleeds less in war.", author: "Leonidas of Sparta", category: "Odyssey/Greek" },
+        { id: "q9", text: "The first and greatest victory is to conquer yourself.", author: "Plato", category: "Odyssey/Greek" },
+        { id: "q10", text: "Excellence is never an accident; it is a habit.", author: "Aristotle", category: "Odyssey/Greek" },
+        { id: "q15", text: "Take time to deliberate, but when the time for action arrives, stop thinking and go in.", author: "Napoleon Bonaparte", category: "Napoleon/Strategy" },
+        { id: "q17", text: "Victorious warriors win first and then go to war.", author: "Sun Tzu", category: "Napoleon/Strategy" },
+        { id: "q24", text: "You have power over your mind\u2014not outside events.", author: "Marcus Aurelius", category: "Stoics" },
+        { id: "q25", text: "The impediment to action advances action.", author: "Marcus Aurelius", category: "Stoics" },
+        { id: "q38", text: "You have the right to work, but never to the fruit of work.", author: "Bhagavad Gita", category: "Indian Wisdom" },
+        { id: "q44", text: "Once you start working on something, don't be afraid of failure.", author: "Chanakya", category: "Indian Wisdom" },
+        { id: "q56", text: "Fall seven times and stand up eight.", author: "Japanese Proverb", category: "Discipline" },
+        { id: "fv_1", text: "You have power over your mind - not outside events. Realize this, and you will find strength.", author: "Marcus Aurelius", category: "Stoic" },
+        { id: "fv_2", text: "Waste no more time arguing about what a good man should be. Be one.", author: "Marcus Aurelius", category: "Stoic" },
+        { id: "fv_3", text: "The happiness of your life depends upon the quality of your thoughts.", author: "Marcus Aurelius", category: "Stoic" },
+        { id: "fv_4", text: "Dwell on the beauty of life. Watch the stars, and see yourself running with them.", author: "Marcus Aurelius", category: "Stoic" },
+        { id: "fv_5", text: "Very little is needed to make a happy life; it is all within yourself, in your way of thinking.", author: "Marcus Aurelius", category: "Stoic" },
+        { id: "fv_6", text: "When you arise in the morning, think of what a precious privilege it is to be alive - to breathe, to think, to enjoy, to love.", author: "Marcus Aurelius", category: "Stoic" },
+        { id: "fv_7", text: "The impediment to action advances action. What stands in the way becomes the way.", author: "Marcus Aurelius", category: "Stoic" },
+        { id: "fv_8", text: "It is not death that a man should fear, but he should fear never beginning to live.", author: "Marcus Aurelius", category: "Stoic" },
+        { id: "fv_9", text: "Never let the future disturb you. You will meet it, if you have to, with the same weapons of reason which today arm you against the present.", author: "Marcus Aurelius", category: "Stoic" },
+        { id: "fv_10", text: "If it is not right do not do it; if it is not true do not say it.", author: "Marcus Aurelius", category: "Stoic" },
+        { id: "fv_11", text: "The soul becomes dyed with the color of its thoughts.", author: "Marcus Aurelius", category: "Stoic" },
+        { id: "fv_12", text: "Look back over the past, with its changing empires that rose and fell, and you can foresee the future, too.", author: "Marcus Aurelius", category: "Stoic" },
+        { id: "fv_13", text: "How much more grievous are the consequences of anger than the causes of it.", author: "Marcus Aurelius", category: "Stoic" },
+        { id: "fv_14", text: "Do every act of your life as though it were the very last act of your life.", author: "Marcus Aurelius", category: "Stoic" },
+        { id: "fv_15", text: "Everything we hear is an opinion, not a fact. Everything we see is a perspective, not the truth.", author: "Marcus Aurelius", category: "Stoic" },
+        { id: "fv_16", text: "Our life is what our thoughts make it.", author: "Marcus Aurelius", category: "Stoic" },
+        { id: "fv_17", text: "The best revenge is to be unlike him who performed the injury.", author: "Marcus Aurelius", category: "Stoic" },
+        { id: "fv_18", text: "Accept the things to which fate binds you, and love the people with whom fate brings you together.", author: "Marcus Aurelius", category: "Stoic" },
+        { id: "fv_19", text: "Be tolerant with others and strict with yourself.", author: "Marcus Aurelius", category: "Stoic" },
+        { id: "fv_20", text: "He who lives in harmony with himself lives in harmony with the universe.", author: "Marcus Aurelius", category: "Stoic" },
+        { id: "fv_21", text: "We suffer more often in imagination than in reality.", author: "Seneca", category: "Stoic" },
+        { id: "fv_22", text: "Luck is what happens when preparation meets opportunity.", author: "Seneca", category: "Stoic" },
+        { id: "fv_23", text: "Begin at once to live, and count each separate day as a separate life.", author: "Seneca", category: "Stoic" },
+        { id: "fv_24", text: "It is not that we have a short time to live, but that we waste a lot of it.", author: "Seneca", category: "Stoic" },
+        { id: "fv_25", text: "If a man knows not to which port he sails, no wind is favorable.", author: "Seneca", category: "Stoic" },
+        { id: "fv_26", text: "Difficulties strengthen the mind, as labor does the body.", author: "Seneca", category: "Stoic" },
+        { id: "fv_27", text: "We are more often frightened than hurt; and we suffer more from imagination than from reality.", author: "Seneca", category: "Stoic" },
+        { id: "fv_28", text: "True happiness is to enjoy the present, without anxious dependence upon the future.", author: "Seneca", category: "Stoic" },
+        { id: "fv_29", text: "While we wait for life, life passes.", author: "Seneca", category: "Stoic" },
+        { id: "fv_30", text: "As is a tale, so is life: not how long it is, but how good it is, is what matters.", author: "Seneca", category: "Stoic" },
+        { id: "fv_31", text: "He who is brave is free.", author: "Seneca", category: "Stoic" },
+        { id: "fv_32", text: "No man was ever wise by chance.", author: "Seneca", category: "Stoic" },
+        { id: "fv_33", text: "Associate with people who are likely to improve you.", author: "Seneca", category: "Stoic" },
+        { id: "fv_34", text: "Hang on to your youthful enthusiasms -- you'll be able to use them better when you're older.", author: "Seneca", category: "Stoic" },
+        { id: "fv_35", text: "All cruelty springs from weakness.", author: "Seneca", category: "Stoic" },
+        { id: "fv_36", text: "Sometimes even to live is an act of courage.", author: "Seneca", category: "Stoic" },
+        { id: "fv_37", text: "It is not the man who has too little, but the man who craves more, that is poor.", author: "Seneca", category: "Stoic" },
+        { id: "fv_38", text: "To wish to be well is a part of becoming well.", author: "Seneca", category: "Stoic" },
+        { id: "fv_39", text: "Until we have begun to go without them, we fail to realize how unnecessary many things are.", author: "Seneca", category: "Stoic" },
+        { id: "fv_40", text: "Regret is a waste of time. It is the past crippling the present.", author: "Seneca", category: "Stoic" },
+        { id: "fv_41", text: "How long are you going to wait before you demand the best for yourself?", author: "Epictetus", category: "Stoic" },
+        { id: "fv_42", text: "It's not what happens to you, but how you react to it that matters.", author: "Epictetus", category: "Stoic" },
+        { id: "fv_43", text: "First say to yourself what you would be; and then do what you have to do.", author: "Epictetus", category: "Stoic" },
+        { id: "fv_44", text: "No man is free who is not master of himself.", author: "Epictetus", category: "Stoic" },
+        { id: "fv_45", text: "Wealth consists not in having great possessions, but in having few wants.", author: "Epictetus", category: "Stoic" },
+        { id: "fv_46", text: "Don't explain your philosophy. Embody it.", author: "Epictetus", category: "Stoic" },
+        { id: "fv_47", text: "If you want to improve, be content to be thought foolish and stupid.", author: "Epictetus", category: "Stoic" },
+        { id: "fv_48", text: "He who laughs at himself never runs out of things to laugh at.", author: "Epictetus", category: "Stoic" },
+        { id: "fv_49", text: "Any person capable of angering you becomes your master.", author: "Epictetus", category: "Stoic" },
+        { id: "fv_50", text: "Circumstances don't make the man, they only reveal him to himself.", author: "Epictetus", category: "Stoic" },
+        { id: "fv_51", text: "Man is not worried by real problems so much as by his imagined anxieties about real problems.", author: "Epictetus", category: "Stoic" },
+        { id: "fv_52", text: "It is impossible for a man to learn what he thinks he already knows.", author: "Epictetus", category: "Stoic" },
+        { id: "fv_53", text: "Keep silence for the most part, and speak only when you must, and then briefly.", author: "Epictetus", category: "Stoic" },
+        { id: "fv_54", text: "Freedom is the only worthy goal in life. It is won by disregarding things that lie beyond our control.", author: "Epictetus", category: "Stoic" },
+        { id: "fv_55", text: "Make the best use of what is in your power, and take the rest as it happens.", author: "Epictetus", category: "Stoic" },
+        { id: "fv_56", text: "There is only one way to happiness and that is to cease worrying about things which are beyond the power of our will.", author: "Epictetus", category: "Stoic" },
+        { id: "fv_57", text: "No great thing is created suddenly.", author: "Epictetus", category: "Stoic" },
+        { id: "fv_58", text: "Attach yourself to what is spiritually superior, regardless of what other people think or do.", author: "Epictetus", category: "Stoic" },
+        { id: "fv_59", text: "You are a little soul carrying around a corpse.", author: "Epictetus", category: "Stoic" },
+        { id: "fv_60", text: "Only the educated are free.", author: "Epictetus", category: "Stoic" },
+        { id: "fv_61", text: "Control thy passions lest they take vengeance on thee.", author: "Epictetus", category: "Stoic" },
+        { id: "fv_62", text: "Appear weak when you are strong, and strong when you are weak.", author: "Sun Tzu", category: "Warrior" },
+        { id: "fv_63", text: "The supreme art of war is to subdue the enemy without fighting.", author: "Sun Tzu", category: "Warrior" },
+        { id: "fv_64", text: "In the midst of chaos, there is also opportunity.", author: "Sun Tzu", category: "Warrior" },
+        { id: "fv_65", text: "Victorious warriors win first and then go to war, while defeated warriors go to war first and then seek to win.", author: "Sun Tzu", category: "Warrior" },
+        { id: "fv_66", text: "Know thy self, know thy enemy. A thousand battles, a thousand victories.", author: "Sun Tzu", category: "Warrior" },
+        { id: "fv_67", text: "Opportunities multiply as they are seized.", author: "Sun Tzu", category: "Warrior" },
+        { id: "fv_68", text: "He who knows when he can fight and when he cannot, will be victorious.", author: "Sun Tzu", category: "Warrior" },
+        { id: "fv_69", text: "Treat your men as you would your own beloved sons. And they will follow you into the deepest valley.", author: "Sun Tzu", category: "Warrior" },
+        { id: "fv_70", text: "Do not wait for the enemy to come, prepare for him to come.", author: "Sun Tzu", category: "Warrior" },
+        { id: "fv_71", text: "Ultimate excellence lies not in winning every battle, but in defeating the enemy without ever fighting.", author: "Sun Tzu", category: "Warrior" },
+        { id: "fv_72", text: "Today is victory over yourself of yesterday; tomorrow is your victory over lesser men.", author: "Miyamoto Musashi", category: "Warrior" },
+        { id: "fv_73", text: "Do nothing which is of no use.", author: "Miyamoto Musashi", category: "Warrior" },
+        { id: "fv_74", text: "You must understand that there is more than one path to the top of the mountain.", author: "Miyamoto Musashi", category: "Warrior" },
+        { id: "fv_75", text: "Think lightly of yourself and deeply of the world.", author: "Miyamoto Musashi", category: "Warrior" },
+        { id: "fv_76", text: "If you know the way broadly you will see it in everything.", author: "Miyamoto Musashi", category: "Warrior" },
+        { id: "fv_77", text: "Perceive that which cannot be seen with the eye.", author: "Miyamoto Musashi", category: "Warrior" },
+        { id: "fv_78", text: "It is difficult to understand the universe if you only study one planet.", author: "Miyamoto Musashi", category: "Warrior" },
+        { id: "fv_79", text: "From one thing, know ten thousand things.", author: "Miyamoto Musashi", category: "Warrior" },
+        { id: "fv_80", text: "All man are the same except for their belief in their own selves, regardless of what others may think of them.", author: "Miyamoto Musashi", category: "Warrior" },
+        { id: "fv_81", text: "Control your anger. If you hold anger toward others, they have control over you.", author: "Miyamoto Musashi", category: "Warrior" },
+        { id: "fv_82", text: "There is nothing outside of yourself that can ever enable you to get better, stronger, richer, quicker, or smarter. Everything is within.", author: "Miyamoto Musashi", category: "Warrior" },
+        { id: "fv_83", text: "Get beyond love and grief: exist for the good of Man.", author: "Miyamoto Musashi", category: "Warrior" },
+        { id: "fv_84", text: "Step by step walk the thousand-mile road.", author: "Miyamoto Musashi", category: "Warrior" },
+        { id: "fv_85", text: "I am not afraid of an army of lions led by a sheep; I am afraid of an army of sheep led by a lion.", author: "Alexander the Great", category: "Warrior" },
+        { id: "fv_86", text: "There is nothing impossible to him who will try.", author: "Alexander the Great", category: "Warrior" },
+        { id: "fv_87", text: "Remember upon the conduct of each depends the fate of all.", author: "Alexander the Great", category: "Warrior" },
+        { id: "fv_88", text: "Sex and sleep alone make me conscious that I am mortal.", author: "Alexander the Great", category: "Warrior" },
+        { id: "fv_89", text: "Through every generation of the human race there has been a constant war, a war with fear.", author: "Alexander the Great", category: "Warrior" },
+        { id: "fv_90", text: "Impossible is a word to be found only in the dictionary of fools.", author: "Napoleon Bonaparte", category: "Warrior" },
+        { id: "fv_91", text: "A leader is a dealer in hope.", author: "Napoleon Bonaparte", category: "Warrior" },
+        { id: "fv_92", text: "Never interrupt your enemy when he is making a mistake.", author: "Napoleon Bonaparte", category: "Warrior" },
+        { id: "fv_93", text: "Victory belongs to the most persevering.", author: "Napoleon Bonaparte", category: "Warrior" },
+        { id: "fv_94", text: "Ability is of little account without opportunity.", author: "Napoleon Bonaparte", category: "Warrior" },
+        { id: "fv_95", text: "The battlefield is a scene of constant chaos. The winner will be the one who controls that chaos, both his own and the enemies.", author: "Napoleon Bonaparte", category: "Warrior" },
+        { id: "fv_96", text: "I came, I saw, I conquered.", author: "Julius Caesar", category: "Warrior" },
+        { id: "fv_97", text: "Experience is the teacher of all things.", author: "Julius Caesar", category: "Warrior" },
+        { id: "fv_98", text: "Cowards die many times before their deaths; the valiant never taste of death but once.", author: "Julius Caesar", category: "Warrior" },
+        { id: "fv_99", text: "It is easier to find men who will volunteer to die, than to find those who are willing to endure pain with patience.", author: "Julius Caesar", category: "Warrior" },
+        { id: "fv_100", text: "If you must break the law, do it to seize power: in all other cases observe it.", author: "Julius Caesar", category: "Warrior" },
+        { id: "fv_101", text: "I fear not the man who has practiced 10,000 kicks once, but I fear the man who has practiced one kick 10,000 times.", author: "Bruce Lee", category: "Warrior" },
+        { id: "fv_102", text: "Be water, my friend.", author: "Bruce Lee", category: "Warrior" },
+        { id: "fv_103", text: "Do not pray for an easy life, pray for the strength to endure a difficult one.", author: "Bruce Lee", category: "Warrior" },
+        { id: "fv_104", text: "Knowing is not enough, we must apply. Willing is not enough, we must do.", author: "Bruce Lee", category: "Warrior" },
+        { id: "fv_105", text: "Absorb what is useful, discard what is not, add what is uniquely your own.", author: "Bruce Lee", category: "Warrior" },
+        { id: "fv_106", text: "Mistakes are always forgivable, if one has the courage to admit them.", author: "Bruce Lee", category: "Warrior" },
+        { id: "fv_107", text: "To hell with circumstances; I create opportunities.", author: "Bruce Lee", category: "Warrior" },
+        { id: "fv_108", text: "A wise man can learn more from a foolish question than a fool can learn from a wise answer.", author: "Bruce Lee", category: "Warrior" },
+        { id: "fv_109", text: "Simplicity is the key to brilliance.", author: "Bruce Lee", category: "Warrior" },
+        { id: "fv_110", text: "Always be yourself, express yourself, have faith in yourself.", author: "Bruce Lee", category: "Warrior" },
+        { id: "fv_111", text: "The key to immortality is first living a life worth remembering.", author: "Bruce Lee", category: "Warrior" },
+        { id: "fv_112", text: "Sweat more in training, bleed less in war.", author: "Spartan Proverb", category: "Warrior" },
+        { id: "fv_113", text: "Come back with your shield - or on it.", author: "Spartan Proverb", category: "Warrior" },
+        { id: "fv_114", text: "Give me a lever long enough and a fulcrum on which to place it, and I shall move the world.", author: "Archimedes", category: "Thinker" },
+        { id: "fv_115", text: "The unexamined life is not worth living.", author: "Socrates", category: "Philosopher" },
+        { id: "fv_116", text: "I know that I am intelligent, because I know that I know nothing.", author: "Socrates", category: "Philosopher" },
+        { id: "fv_117", text: "Strong minds discuss ideas, average minds discuss events, weak minds discuss people.", author: "Socrates", category: "Philosopher" },
+        { id: "fv_118", text: "To find yourself, think for yourself.", author: "Socrates", category: "Philosopher" },
+        { id: "fv_119", text: "Education is the kindling of a flame, not the filling of a vessel.", author: "Socrates", category: "Philosopher" },
+        { id: "fv_120", text: "He who is not contented with what he has, would not be contented with what he would like to have.", author: "Socrates", category: "Philosopher" },
+        { id: "fv_121", text: "By all means marry; if you get a good wife, you'll become happy; if you get a bad one, you'll become a philosopher.", author: "Socrates", category: "Philosopher" },
+        { id: "fv_122", text: "Beware the barrenness of a busy life.", author: "Socrates", category: "Philosopher" },
+        { id: "fv_123", text: "Let him who would move the world first move himself.", author: "Socrates", category: "Philosopher" },
+        { id: "fv_124", text: "Envy is the ulcer of the soul.", author: "Socrates", category: "Philosopher" },
+        { id: "fv_125", text: "The beginning is the most important part of the work.", author: "Plato", category: "Philosopher" },
+        { id: "fv_126", text: "Courage is knowing what not to fear.", author: "Plato", category: "Philosopher" },
+        { id: "fv_127", text: "Wise men speak because they have something to say; fools because they have to say something.", author: "Plato", category: "Philosopher" },
+        { id: "fv_128", text: "At the touch of love everyone becomes a poet.", author: "Plato", category: "Philosopher" },
+        { id: "fv_129", text: "We can easily forgive a child who is afraid of the dark; the real tragedy of life is when men are afraid of the light.", author: "Plato", category: "Philosopher" },
+        { id: "fv_130", text: "The measure of a man is what he does with power.", author: "Plato", category: "Philosopher" },
+        { id: "fv_131", text: "Ignorance, the root and stem of all evil.", author: "Plato", category: "Philosopher" },
+        { id: "fv_132", text: "Never discourage anyone who continually makes progress, no matter how slow.", author: "Plato", category: "Philosopher" },
+        { id: "fv_133", text: "Excellence is never an accident. It is always the result of high intention, sincere effort, and intelligent execution.", author: "Aristotle", category: "Philosopher" },
+        { id: "fv_134", text: "We are what we repeatedly do. Excellence, then, is not an act, but a habit.", author: "Aristotle", category: "Philosopher" },
+        { id: "fv_135", text: "Knowing yourself is the beginning of all wisdom.", author: "Aristotle", category: "Philosopher" },
+        { id: "fv_136", text: "It is the mark of an educated mind to be able to entertain a thought without accepting it.", author: "Aristotle", category: "Philosopher" },
+        { id: "fv_137", text: "The roots of education are bitter, but the fruit is sweet.", author: "Aristotle", category: "Philosopher" },
+        { id: "fv_138", text: "Patience is bitter, but its fruit is sweet.", author: "Aristotle", category: "Philosopher" },
+        { id: "fv_139", text: "Educating the mind without educating the heart is no education at all.", author: "Aristotle", category: "Philosopher" },
+        { id: "fv_140", text: "He who has overcome his fears will truly be free.", author: "Aristotle", category: "Philosopher" },
+        { id: "fv_141", text: "Pleasure in the job puts perfection in the work.", author: "Aristotle", category: "Philosopher" },
+        { id: "fv_142", text: "To avoid criticism say nothing, do nothing, be nothing.", author: "Aristotle", category: "Philosopher" },
+        { id: "fv_143", text: "He who has a why to live can bear almost any how.", author: "Friedrich Nietzsche", category: "Philosopher" },
+        { id: "fv_144", text: "That which does not kill us makes us stronger.", author: "Friedrich Nietzsche", category: "Philosopher" },
+        { id: "fv_145", text: "You have your way. I have my way. As for the right way, the correct way, and the only way, it does not exist.", author: "Friedrich Nietzsche", category: "Philosopher" },
+        { id: "fv_146", text: "And those who were seen dancing were thought to be insane by those who could not hear the music.", author: "Friedrich Nietzsche", category: "Philosopher" },
+        { id: "fv_147", text: "No price is too high to pay for the privilege of owning yourself.", author: "Friedrich Nietzsche", category: "Philosopher" },
+        { id: "fv_148", text: "The individual has always had to struggle to keep from being overwhelmed by the tribe.", author: "Friedrich Nietzsche", category: "Philosopher" },
+        { id: "fv_149", text: "Become who you are.", author: "Friedrich Nietzsche", category: "Philosopher" },
+        { id: "fv_150", text: "One must still have chaos in oneself to be able to give birth to a dancing star.", author: "Friedrich Nietzsche", category: "Philosopher" },
+        { id: "fv_151", text: "Sometimes people don't want to hear the truth because they don't want their illusions destroyed.", author: "Friedrich Nietzsche", category: "Philosopher" },
+        { id: "fv_152", text: "The man of knowledge must be able not only to love his enemies but also to hate his friends.", author: "Friedrich Nietzsche", category: "Philosopher" },
+        { id: "fv_153", text: "Talent hits a target no one else can hit; Genius hits a target no one else can see.", author: "Arthur Schopenhauer", category: "Philosopher" },
+        { id: "fv_154", text: "Compassion is the basis of morality.", author: "Arthur Schopenhauer", category: "Philosopher" },
+        { id: "fv_155", text: "A man can be himself only so long as he is alone.", author: "Arthur Schopenhauer", category: "Philosopher" },
+        { id: "fv_156", text: "All truth passes through three stages. First, it is ridiculed. Second, it is violently opposed. Third, it is accepted as being self-evident.", author: "Arthur Schopenhauer", category: "Philosopher" },
+        { id: "fv_157", text: "It does not matter how slowly you go as long as you do not stop.", author: "Confucius", category: "Philosopher" },
+        { id: "fv_158", text: "Our greatest glory is not in never falling, but in rising every time we fall.", author: "Confucius", category: "Philosopher" },
+        { id: "fv_159", text: "Real knowledge is to know the extent of one's ignorance.", author: "Confucius", category: "Philosopher" },
+        { id: "fv_160", text: "The man who moves a mountain begins by carrying away small stones.", author: "Confucius", category: "Philosopher" },
+        { id: "fv_161", text: "When it is obvious that the goals cannot be reached, don't adjust the goals, adjust the action steps.", author: "Confucius", category: "Philosopher" },
+        { id: "fv_162", text: "He who learns but does not think, is lost! He who thinks but does not learn is in great danger.", author: "Confucius", category: "Philosopher" },
+        { id: "fv_163", text: "The superior man is modest in his speech, but exceeds in his actions.", author: "Confucius", category: "Philosopher" },
+        { id: "fv_164", text: "Study the past if you would define the future.", author: "Confucius", category: "Philosopher" },
+        { id: "fv_165", text: "To see what is right and not to do it is want of courage.", author: "Confucius", category: "Philosopher" },
+        { id: "fv_166", text: "I hear and I forget. I see and I remember. I do and I understand.", author: "Confucius", category: "Philosopher" },
+        { id: "fv_167", text: "The journey of a thousand miles begins with a single step.", author: "Lao Tzu", category: "Philosopher" },
+        { id: "fv_168", text: "Knowing others is intelligence; knowing yourself is true wisdom. Mastering others is strength; mastering yourself is true power.", author: "Lao Tzu", category: "Philosopher" },
+        { id: "fv_169", text: "Nature does not hurry, yet everything is accomplished.", author: "Lao Tzu", category: "Philosopher" },
+        { id: "fv_170", text: "He who knows that enough is enough will always have enough.", author: "Lao Tzu", category: "Philosopher" },
+        { id: "fv_171", text: "Care about what other people think and you will always be their prisoner.", author: "Lao Tzu", category: "Philosopher" },
+        { id: "fv_172", text: "Silence is a source of great strength.", author: "Lao Tzu", category: "Philosopher" },
+        { id: "fv_173", text: "Do the difficult things while they are easy and do the great things while they are small.", author: "Lao Tzu", category: "Philosopher" },
+        { id: "fv_174", text: "A good traveler has no fixed plans, and is not intent on arriving.", author: "Lao Tzu", category: "Philosopher" },
+        { id: "fv_175", text: "To the mind that is still, the whole universe surrenders.", author: "Lao Tzu", category: "Philosopher" },
+        { id: "fv_176", text: "The mind is everything. What you think you become.", author: "Gautama Buddha", category: "Philosopher" },
+        { id: "fv_177", text: "Do not dwell in the past, do not dream of the future, concentrate the mind on the present moment.", author: "Gautama Buddha", category: "Philosopher" },
+        { id: "fv_178", text: "You yourself, as much as anybody in the entire universe, deserve your love and affection.", author: "Gautama Buddha", category: "Philosopher" },
+        { id: "fv_179", text: "Health is the greatest gift, contentment the greatest wealth, faithfulness the best relationship.", author: "Gautama Buddha", category: "Philosopher" },
+        { id: "fv_180", text: "Three things cannot be long hidden: the sun, the moon, and the truth.", author: "Gautama Buddha", category: "Philosopher" },
+        { id: "fv_181", text: "No one saves us but ourselves. No one can and no one may. We ourselves must walk the path.", author: "Gautama Buddha", category: "Philosopher" },
+        { id: "fv_182", text: "Better than a thousand hollow words, is one word that brings peace.", author: "Gautama Buddha", category: "Philosopher" },
+        { id: "fv_183", text: "Holding on to anger is like grasping a hot coal with the intent of throwing it at someone else; you are the one who gets burned.", author: "Gautama Buddha", category: "Philosopher" },
+        { id: "fv_184", text: "Peace comes from within. Do not seek it without.", author: "Gautama Buddha", category: "Philosopher" },
+        { id: "fv_185", text: "Just as a candle cannot burn without fire, men cannot live without a spiritual life.", author: "Gautama Buddha", category: "Philosopher" },
+        { id: "fv_186", text: "Arise, awake, and stop not until the goal is reached.", author: "Swami Vivekananda", category: "Philosopher" },
+        { id: "fv_187", text: "Take up one idea. Make that one idea your life - think of it, dream of it, live on that idea.", author: "Swami Vivekananda", category: "Philosopher" },
+        { id: "fv_188", text: "All power is within you; you can do anything and everything.", author: "Swami Vivekananda", category: "Philosopher" },
+        { id: "fv_189", text: "Strength is life, weakness is death.", author: "Swami Vivekananda", category: "Philosopher" },
+        { id: "fv_190", text: "You cannot believe in God until you believe in yourself.", author: "Swami Vivekananda", category: "Philosopher" },
+        { id: "fv_191", text: "Talk to yourself once in a day, otherwise you may miss meeting an intelligent person in this world.", author: "Swami Vivekananda", category: "Philosopher" },
+        { id: "fv_192", text: "In a day, when you don't come across any problems - you can be sure that you are travelling in a wrong path.", author: "Swami Vivekananda", category: "Philosopher" },
+        { id: "fv_193", text: "We are what our thoughts have made us; so take care about what you think.", author: "Swami Vivekananda", category: "Philosopher" },
+        { id: "fv_194", text: "The greatest sin is to think yourself weak.", author: "Swami Vivekananda", category: "Philosopher" },
+        { id: "fv_195", text: "Stand up, be bold, be strong. Take the whole responsibility on your own shoulders.", author: "Swami Vivekananda", category: "Philosopher" },
+        { id: "fv_196", text: "Before you start some work, always ask yourself three questions - Why am I doing it, What the results might be and Will I be successful.", author: "Chanakya", category: "Strategist" },
+        { id: "fv_197", text: "A person should not be too honest. Straight trees are cut first and honest people are screwed first.", author: "Chanakya", category: "Strategist" },
+        { id: "fv_198", text: "Learn from the mistakes of others... you can't live long enough to make them all yourselves.", author: "Chanakya", category: "Strategist" },
+        { id: "fv_199", text: "Once you start working on something, don't be afraid of failure and don't abandon it.", author: "Chanakya", category: "Strategist" },
+        { id: "fv_200", text: "Education is the best friend. An educated person is respected everywhere.", author: "Chanakya", category: "Strategist" },
+        { id: "fv_201", text: "The world's biggest power is the youth and beauty of a woman.", author: "Chanakya", category: "Strategist" },
+        { id: "fv_202", text: "Never share your secrets with anybody. It will destroy you.", author: "Chanakya", category: "Strategist" },
+        { id: "fv_203", text: "As soon as the fear approaches near, attack and destroy it.", author: "Chanakya", category: "Strategist" },
+        { id: "fv_204", text: "Time is the most valuable thing a man can spend.", author: "Theophrastus", category: "Philosopher" },
+        { id: "fv_205", text: "We are drowning in information, while starving for wisdom.", author: "E. O. Wilson", category: "Thinker" },
+        { id: "fv_206", text: "Self-control is strength. Right thought is mastery. Calmness is power.", author: "James Allen", category: "Philosopher" },
+        { id: "fv_207", text: "A man is literally what he thinks, his character being the complete sum of all his thoughts.", author: "James Allen", category: "Philosopher" },
+        { id: "fv_208", text: "Dream lofty dreams, and as you dream, so shall you become.", author: "James Allen", category: "Philosopher" },
+        { id: "fv_209", text: "Action is the foundational key to all success.", author: "Pablo Picasso", category: "Thinker" },
+        { id: "fv_210", text: "Amateurs sit and wait for inspiration, the rest of us just get up and go to work.", author: "Stephen King", category: "Thinker" },
+        { id: "fv_211", text: "You can't wait for inspiration. You have to go after it with a club.", author: "Jack London", category: "Thinker" },
+        { id: "fv_212", text: "Discipline is the bridge between goals and accomplishment.", author: "Jim Rohn", category: "Thinker" },
+        { id: "fv_213", text: "We must all suffer one of two things: the pain of discipline or the pain of regret.", author: "Jim Rohn", category: "Thinker" },
+        { id: "fv_214", text: "Don't wish it were easier. Wish you were better.", author: "Jim Rohn", category: "Thinker" },
+        { id: "fv_215", text: "You are the average of the five people you spend the most time with.", author: "Jim Rohn", category: "Thinker" },
+        { id: "fv_216", text: "Either you run the day or the day runs you.", author: "Jim Rohn", category: "Thinker" },
+        { id: "fv_217", text: "Focus is a matter of deciding what things you are not going to do.", author: "John Carmack", category: "Thinker" },
+        { id: "fv_218", text: "The successful warrior is the average man, with laser-like focus.", author: "Bruce Lee", category: "Warrior" },
+        { id: "fv_219", text: "Starve your distractions, feed your focus.", author: "Daniel Goleman", category: "Thinker" },
+        { id: "fv_220", text: "Lack of direction, not lack of time, is the problem. We all have twenty-four hour days.", author: "Zig Ziglar", category: "Thinker" },
+        { id: "fv_221", text: "You don't have to be great to start, but you have to start to be great.", author: "Zig Ziglar", category: "Thinker" },
+        { id: "fv_222", text: "Motivation is what gets you started. Habit is what keeps you going.", author: "Jim Ryun", category: "Athlete" },
+        { id: "fv_223", text: "Success is the sum of small efforts, repeated day in and day out.", author: "Robert Collier", category: "Thinker" },
+        { id: "fv_224", text: "The secret of getting ahead is getting started.", author: "Mark Twain", category: "Thinker" },
+        { id: "fv_225", text: "Continuous improvement is better than delayed perfection.", author: "Mark Twain", category: "Thinker" },
+        { id: "fv_226", text: "Twenty years from now you will be more disappointed by the things that you didn't do than by the ones you did do.", author: "Mark Twain", category: "Thinker" },
+        { id: "fv_227", text: "Action speaks louder than words but not nearly as often.", author: "Mark Twain", category: "Thinker" },
+        { id: "fv_228", text: "Do not wait to strike till the iron is hot; but make it hot by striking.", author: "William Butler Yeats", category: "Thinker" },
+        { id: "fv_229", text: "Education is not the filling of a pail, but the lighting of a fire.", author: "William Butler Yeats", category: "Thinker" },
+        { id: "fv_230", text: "A year from now you may wish you had started today.", author: "Karen Lamb", category: "Thinker" },
+        { id: "fv_231", text: "Someday is not a day of the week.", author: "Janet Dailey", category: "Thinker" },
+        { id: "fv_232", text: "You may delay, but time will not.", author: "Benjamin Franklin", category: "Thinker" },
+        { id: "fv_233", text: "Lost time is never found again.", author: "Benjamin Franklin", category: "Thinker" },
+        { id: "fv_234", text: "Energy and persistence conquer all things.", author: "Benjamin Franklin", category: "Thinker" },
+        { id: "fv_235", text: "By failing to prepare, you are preparing to fail.", author: "Benjamin Franklin", category: "Thinker" },
+        { id: "fv_236", text: "An investment in knowledge pays the best interest.", author: "Benjamin Franklin", category: "Thinker" },
+        { id: "fv_237", text: "Tell me and I forget, teach me and I may remember, involve me and I learn.", author: "Benjamin Franklin", category: "Thinker" },
+        { id: "fv_238", text: "Well done is better than well said.", author: "Benjamin Franklin", category: "Thinker" },
+        { id: "fv_239", text: "Diligence is the mother of good luck.", author: "Benjamin Franklin", category: "Thinker" },
+        { id: "fv_240", text: "Do what you can, with what you have, where you are.", author: "Theodore Roosevelt", category: "Warrior" },
+        { id: "fv_241", text: "Believe you can and you're halfway there.", author: "Theodore Roosevelt", category: "Warrior" },
+        { id: "fv_242", text: "It is hard to fail, but it is worse never to have tried to succeed.", author: "Theodore Roosevelt", category: "Warrior" },
+        { id: "fv_243", text: "Nothing in the world is worth having or worth doing unless it means effort, pain, difficulty.", author: "Theodore Roosevelt", category: "Warrior" },
+        { id: "fv_244", text: "Far and away the best prize that life has to offer is the chance to work hard at work worth doing.", author: "Theodore Roosevelt", category: "Warrior" },
+        { id: "fv_245", text: "Keep your eyes on the stars, and your feet on the ground.", author: "Theodore Roosevelt", category: "Warrior" },
+        { id: "fv_246", text: "In any moment of decision, the best thing you can do is the right thing, the next best thing is the wrong thing, and the worst thing you can do is nothing.", author: "Theodore Roosevelt", category: "Warrior" },
+        { id: "fv_247", text: "With self-discipline most anything is possible.", author: "Theodore Roosevelt", category: "Warrior" },
+        { id: "fv_248", text: "Speak softly and carry a big stick; you will go far.", author: "Theodore Roosevelt", category: "Warrior" },
+        { id: "fv_249", text: "If you're going through hell, keep going.", author: "Winston Churchill", category: "Warrior" },
+        { id: "fv_250", text: "Success is not final, failure is not fatal: it is the courage to continue that counts.", author: "Winston Churchill", category: "Warrior" },
+        { id: "fv_251", text: "Never, never, never give up.", author: "Winston Churchill", category: "Warrior" },
+        { id: "fv_252", text: "We make a living by what we get, but we make a life by what we give.", author: "Winston Churchill", category: "Warrior" },
+        { id: "fv_253", text: "To improve is to change; to be perfect is to change often.", author: "Winston Churchill", category: "Warrior" },
+        { id: "fv_254", text: "Attitude is a little thing that makes a big difference.", author: "Winston Churchill", category: "Warrior" },
+        { id: "fv_255", text: "The price of greatness is responsibility.", author: "Winston Churchill", category: "Warrior" },
+        { id: "fv_256", text: "I have nothing to offer but blood, toil, tears and sweat.", author: "Winston Churchill", category: "Warrior" },
+        { id: "fv_257", text: "You will never reach your destination if you stop and throw stones at every dog that barks.", author: "Winston Churchill", category: "Warrior" },
+        { id: "fv_258", text: "Give me six hours to chop down a tree and I will spend the first four sharpening the axe.", author: "Abraham Lincoln", category: "Thinker" },
+        { id: "fv_259", text: "Things may come to those who wait, but only the things left by those who hustle.", author: "Abraham Lincoln", category: "Thinker" },
+        { id: "fv_260", text: "I will prepare and some day my chance will come.", author: "Abraham Lincoln", category: "Thinker" },
+        { id: "fv_261", text: "Always bear in mind that your own resolution to succeed is more important than any other.", author: "Abraham Lincoln", category: "Thinker" },
+        { id: "fv_262", text: "The best way to predict your future is to create it.", author: "Abraham Lincoln", category: "Thinker" },
+        { id: "fv_263", text: "I am a slow walker, but I never walk back.", author: "Abraham Lincoln", category: "Thinker" },
+        { id: "fv_264", text: "Discipline is choosing between what you want now and what you want most.", author: "Abraham Lincoln", category: "Thinker" },
+        { id: "fv_265", text: "I don't count my sit-ups; I only start counting when it starts hurting because they're the only ones that count.", author: "Muhammad Ali", category: "Warrior" },
+        { id: "fv_266", text: "He who is not courageous enough to take risks will accomplish nothing in life.", author: "Muhammad Ali", category: "Warrior" },
+        { id: "fv_267", text: "Don't count the days, make the days count.", author: "Muhammad Ali", category: "Warrior" },
+        { id: "fv_268", text: "I hated every minute of training, but I said, 'Don't quit. Suffer now and live the rest of your life as a champion.'", author: "Muhammad Ali", category: "Warrior" },
+        { id: "fv_269", text: "Impossible is just a big word thrown around by small men who find it easier to live in the world they've been given than to explore the power they have to change it.", author: "Muhammad Ali", category: "Warrior" },
+        { id: "fv_270", text: "The fight is won or lost far away from witnesses - behind the lines, in the gym, and out there on the road.", author: "Muhammad Ali", category: "Warrior" },
+        { id: "fv_271", text: "Champions aren't made in gyms. Champions are made from something they have deep inside them.", author: "Muhammad Ali", category: "Warrior" },
+        { id: "fv_272", text: "Hard work beats talent when talent doesn't work hard.", author: "Tim Notke", category: "Athlete" },
+        { id: "fv_273", text: "I've missed more than 9000 shots in my career. I've lost almost 300 games. I've failed over and over and over again in my life. And that is why I succeed.", author: "Michael Jordan", category: "Athlete" },
+        { id: "fv_274", text: "Some people want it to happen, some wish it would happen, others make it happen.", author: "Michael Jordan", category: "Athlete" },
+        { id: "fv_275", text: "Obstacles don't have to stop you. If you run into a wall, don't turn around and give up.", author: "Michael Jordan", category: "Athlete" },
+        { id: "fv_276", text: "Talent wins games, but teamwork and intelligence win championships.", author: "Michael Jordan", category: "Athlete" },
+        { id: "fv_277", text: "The moment you give up, is the moment you let someone else win.", author: "Kobe Bryant", category: "Athlete" },
+        { id: "fv_278", text: "Rest at the end, not in the middle.", author: "Kobe Bryant", category: "Athlete" },
+        { id: "fv_279", text: "Everything negative - pressure, challenges - is all an opportunity for me to rise.", author: "Kobe Bryant", category: "Athlete" },
+        { id: "fv_280", text: "I can't relate to lazy people. We don't speak the same language.", author: "Kobe Bryant", category: "Athlete" },
+        { id: "fv_281", text: "Dedication makes dreams come true.", author: "Kobe Bryant", category: "Athlete" },
+        { id: "fv_282", text: "Great things come from hard work and perseverance. No excuses.", author: "Kobe Bryant", category: "Athlete" },
+        { id: "fv_283", text: "Pain doesn't tell you when you ought to stop. Pain is the little voice in your head that tries to hold you back.", author: "David Goggins", category: "Warrior" },
+        { id: "fv_284", text: "Don't stop when you're tired. Stop when you're done.", author: "David Goggins", category: "Warrior" },
+        { id: "fv_285", text: "You are in danger of living a life so comfortable and soft, that you will die without ever realizing your true potential.", author: "David Goggins", category: "Warrior" },
+        { id: "fv_286", text: "When you think that you are done, you're only at 40% of your body's capability.", author: "David Goggins", category: "Warrior" },
+        { id: "fv_287", text: "Discipline equals freedom.", author: "Jocko Willink", category: "Warrior" },
+        { id: "fv_288", text: "Don't expect to be motivated every day to get out there and make things happen. You won't be. Don't count on motivation. Count on discipline.", author: "Jocko Willink", category: "Warrior" },
+        { id: "fv_289", text: "The only easy day was yesterday.", author: "US Navy SEALs", category: "Warrior" },
+        { id: "fv_290", text: "Under pressure, you don't rise to the occasion, you sink to the level of your training.", author: "Archilochus", category: "Warrior" },
+        { id: "fv_291", text: "A man who conquers himself is greater than one who conquers a thousand men in battle.", author: "Gautama Buddha", category: "Philosopher" },
+        { id: "fv_292", text: "If you want to conquer the anxiety of life, live in the moment, live in the breath.", author: "Amit Ray", category: "Philosopher" },
+        { id: "fv_293", text: "You have to dream before your dreams can come true.", author: "A. P. J. Abdul Kalam", category: "Thinker" },
+        { id: "fv_294", text: "Dream, dream, dream. Dreams transform into thoughts and thoughts result in action.", author: "A. P. J. Abdul Kalam", category: "Thinker" },
+        { id: "fv_295", text: "If you want to shine like a sun, first burn like a sun.", author: "A. P. J. Abdul Kalam", category: "Thinker" },
+        { id: "fv_296", text: "Man needs his difficulties because they are necessary to enjoy success.", author: "A. P. J. Abdul Kalam", category: "Thinker" },
+        { id: "fv_297", text: "Don't take rest after your first victory because if you fail in second, more lips are waiting to say that your first victory was just luck.", author: "A. P. J. Abdul Kalam", category: "Thinker" },
+        { id: "fv_298", text: "Excellence is a continuous process and not an accident.", author: "A. P. J. Abdul Kalam", category: "Thinker" },
+        { id: "fv_299", text: "All birds find shelter during a rain. But Eagle avoids rain by flying above the clouds.", author: "A. P. J. Abdul Kalam", category: "Thinker" },
+        { id: "fv_300", text: "Determination is the power that sees us through all our frustrations and obstacles.", author: "Bruce Lee", category: "Warrior" },
+        { id: "fv_301", text: "Genius is one percent inspiration, ninety-nine percent perspiration.", author: "Thomas Edison", category: "Thinker" },
+        { id: "fv_302", text: "I have not failed. I've just found 10,000 ways that won't work.", author: "Thomas Edison", category: "Thinker" },
+        { id: "fv_303", text: "Our greatest weakness lies in giving up. The most certain way to succeed is always to try just one more time.", author: "Thomas Edison", category: "Thinker" },
+        { id: "fv_304", text: "Opportunity is missed by most people because it is dressed in overalls and looks like work.", author: "Thomas Edison", category: "Thinker" },
+        { id: "fv_305", text: "The only way to do great work is to love what you do.", author: "Steve Jobs", category: "Thinker" },
+        { id: "fv_306", text: "Stay hungry, stay foolish.", author: "Steve Jobs", category: "Thinker" },
+        { id: "fv_307", text: "Your time is limited, so don't waste it living someone else's life.", author: "Steve Jobs", category: "Thinker" },
+        { id: "fv_308", text: "Simple can be harder than complex: You have to work hard to get your thinking clean to make it simple.", author: "Steve Jobs", category: "Thinker" },
+        { id: "fv_309", text: "Focusing is about saying no.", author: "Steve Jobs", category: "Thinker" },
+        { id: "fv_310", text: "It always seems impossible until it's done.", author: "Nelson Mandela", category: "Warrior" },
+        { id: "fv_311", text: "I never lose. I either win or learn.", author: "Nelson Mandela", category: "Warrior" },
+        { id: "fv_312", text: "The greatest glory in living lies not in never falling, but in rising every time we fall.", author: "Nelson Mandela", category: "Warrior" },
+        { id: "fv_313", text: "Education is the most powerful weapon which you can use to change the world.", author: "Nelson Mandela", category: "Warrior" },
+        { id: "fv_314", text: "Courage was not the absence of fear, but the triumph over it.", author: "Nelson Mandela", category: "Warrior" },
+        { id: "fv_315", text: "Live as if you were to die tomorrow. Learn as if you were to live forever.", author: "Mahatma Gandhi", category: "Philosopher" },
+        { id: "fv_316", text: "Be the change that you wish to see in the world.", author: "Mahatma Gandhi", category: "Philosopher" },
+        { id: "fv_317", text: "The future depends on what you do today.", author: "Mahatma Gandhi", category: "Philosopher" },
+        { id: "fv_318", text: "Strength does not come from physical capacity. It comes from an indomitable will.", author: "Mahatma Gandhi", category: "Philosopher" },
+        { id: "fv_319", text: "You must not lose faith in humanity.", author: "Mahatma Gandhi", category: "Philosopher" },
+        { id: "fv_320", text: "An ounce of practice is worth more than tons of preaching.", author: "Mahatma Gandhi", category: "Philosopher" },
+        { id: "fv_321", text: "First they ignore you, then they laugh at you, then they fight you, then you win.", author: "Mahatma Gandhi", category: "Philosopher" },
+        { id: "fv_322", text: "Freedom is never dear at any price. It is the breath of life.", author: "Mahatma Gandhi", category: "Philosopher" },
+        { id: "fv_323", text: "The only thing we have to fear is fear itself.", author: "Franklin D. Roosevelt", category: "Thinker" },
+        { id: "fv_324", text: "A smooth sea never made a skilled sailor.", author: "Franklin D. Roosevelt", category: "Thinker" },
+        { id: "fv_325", text: "In the middle of difficulty lies opportunity.", author: "Albert Einstein", category: "Thinker" },
+        { id: "fv_326", text: "Imagination is more important than knowledge.", author: "Albert Einstein", category: "Thinker" },
+        { id: "fv_327", text: "Strive not to be a success, but rather to be of value.", author: "Albert Einstein", category: "Thinker" },
+        { id: "fv_328", text: "Life is like riding a bicycle. To keep your balance, you must keep moving.", author: "Albert Einstein", category: "Thinker" },
+        { id: "fv_329", text: "A person who never made a mistake never tried anything new.", author: "Albert Einstein", category: "Thinker" },
+        { id: "fv_330", text: "It is not that I'm so smart, it's just that I stay with problems longer.", author: "Albert Einstein", category: "Thinker" },
+        { id: "fv_331", text: "Logic will get you from A to B. Imagination will take you everywhere.", author: "Albert Einstein", category: "Thinker" },
+        { id: "fv_332", text: "The important thing is not to stop questioning.", author: "Albert Einstein", category: "Thinker" },
+        { id: "fv_333", text: "I never think of the future - it comes soon enough.", author: "Albert Einstein", category: "Thinker" },
+        { id: "fv_334", text: "Try not to become a man of success. Rather become a man of value.", author: "Albert Einstein", category: "Thinker" },
+        { id: "fv_335", text: "The more I learn, the more I realize how much I don't know.", author: "Albert Einstein", category: "Thinker" },
+        { id: "fv_336", text: "Man is nothing else but what he makes of himself.", author: "Jean-Paul Sartre", category: "Philosopher" },
+        { id: "fv_337", text: "Do not go where the path may lead, go instead where there is no path and leave a trail.", author: "Ralph Waldo Emerson", category: "Philosopher" },
+        { id: "fv_338", text: "To be yourself in a world that is constantly trying to make you something else is the greatest accomplishment.", author: "Ralph Waldo Emerson", category: "Philosopher" },
+        { id: "fv_339", text: "The only person you are destined to become is the person you decide to be.", author: "Ralph Waldo Emerson", category: "Philosopher" },
+        { id: "fv_340", text: "Self-trust is the first secret of success.", author: "Ralph Waldo Emerson", category: "Philosopher" },
+        { id: "fv_341", text: "Nothing great was ever achieved without enthusiasm.", author: "Ralph Waldo Emerson", category: "Philosopher" },
+        { id: "fv_342", text: "Go confidently in the direction of your dreams. Live the life you have imagined.", author: "Henry David Thoreau", category: "Philosopher" },
+        { id: "fv_343", text: "Success usually comes to those who are too busy to be looking for it.", author: "Henry David Thoreau", category: "Philosopher" },
+        { id: "fv_344", text: "It is not enough to be busy; so are the ants. The question is: What are we busy about?", author: "Henry David Thoreau", category: "Philosopher" },
+        { id: "fv_345", text: "Things do not change; we change.", author: "Henry David Thoreau", category: "Philosopher" },
+        { id: "fv_346", text: "Happiness is not something ready made. It comes from your own actions.", author: "Dalai Lama", category: "Philosopher" },
+        { id: "fv_347", text: "When you lose, don't lose the lesson.", author: "Dalai Lama", category: "Philosopher" },
+        { id: "fv_348", text: "Silence is sometimes the best answer.", author: "Dalai Lama", category: "Philosopher" },
+        { id: "fv_349", text: "Remember that sometimes not getting what you want is a wonderful stroke of luck.", author: "Dalai Lama", category: "Philosopher" },
+        { id: "fv_350", text: "In the depth of winter, I finally learned that within me there lay an invincible summer.", author: "Albert Camus", category: "Philosopher" },
+        { id: "fv_351", text: "Man is the only creature who refuses to be what he is.", author: "Albert Camus", category: "Philosopher" },
+        { id: "fv_352", text: "Should I kill myself, or have a cup of coffee?", author: "Albert Camus", category: "Philosopher" },
+        { id: "fv_353", text: "One must imagine Sisyphus happy.", author: "Albert Camus", category: "Philosopher" },
+        { id: "fv_354", text: "I think, therefore I am.", author: "Ren\u00e9 Descartes", category: "Philosopher" },
+        { id: "fv_355", text: "Conquer yourself rather than the world.", author: "Ren\u00e9 Descartes", category: "Philosopher" },
+        { id: "fv_356", text: "It is not enough to have a good mind; the main thing is to use it well.", author: "Ren\u00e9 Descartes", category: "Philosopher" },
+        { id: "fv_357", text: "Reading all the good books is like a conversation with the finest minds of past centuries.", author: "Ren\u00e9 Descartes", category: "Philosopher" },
+        { id: "fv_358", text: "What we achieve inwardly will change outer reality.", author: "Plutarch", category: "Philosopher" },
+        { id: "fv_359", text: "The mind is not a vessel to be filled, but a fire to be kindled.", author: "Plutarch", category: "Philosopher" },
+        { id: "fv_360", text: "Know thyself.", author: "Delphic Maxim", category: "Philosopher" },
+        { id: "fv_361", text: "Nothing in excess.", author: "Delphic Maxim", category: "Philosopher" },
+        { id: "fv_362", text: "No man ever steps in the same river twice.", author: "Heraclitus", category: "Philosopher" },
+        { id: "fv_363", text: "Character is destiny.", author: "Heraclitus", category: "Philosopher" },
+        { id: "fv_364", text: "There is nothing permanent except change.", author: "Heraclitus", category: "Philosopher" },
+        { id: "fv_365", text: "Big results require big ambitions.", author: "Heraclitus", category: "Philosopher" },
+        { id: "fv_366", text: "The secret of change is to focus all of your energy, not on fighting the old, but on building the new.", author: "Dan Millman", category: "Philosopher" },
+        { id: "fv_367", text: "He who has a great enough why can endure any how.", author: "Viktor Frankl", category: "Philosopher" },
+        { id: "fv_368", text: "When we are no longer able to change a situation, we are challenged to change ourselves.", author: "Viktor Frankl", category: "Philosopher" },
+        { id: "fv_369", text: "Between stimulus and response there is a space. In that space is our power to choose our response.", author: "Viktor Frankl", category: "Philosopher" },
+        { id: "fv_370", text: "Everything can be taken from a man but one thing: the last of the human freedoms\u2014to choose one's attitude.", author: "Viktor Frankl", category: "Philosopher" },
+        { id: "fv_371", text: "Happiness is when what you think, what you say, and what you do are in harmony.", author: "Mahatma Gandhi", category: "Philosopher" },
+        { id: "fv_372", text: "I can control my passions and emotions if I can understand their nature.", author: "Baruch Spinoza", category: "Philosopher" },
+        { id: "fv_373", text: "Peace is not the absence of war, it is a virtue, a state of mind, a disposition for benevolence.", author: "Baruch Spinoza", category: "Philosopher" },
+        { id: "fv_374", text: "All things excellent are as difficult as they are rare.", author: "Baruch Spinoza", category: "Philosopher" },
+        { id: "fv_375", text: "A wise man should consider that health is the greatest of human blessings.", author: "Hippocrates", category: "Thinker" },
+        { id: "fv_376", text: "Everything flows, nothing stands still.", author: "Heraclitus", category: "Philosopher" },
+        { id: "fv_377", text: "The only true wisdom is in knowing you know nothing.", author: "Socrates", category: "Philosopher" },
+        { id: "fv_378", text: "We must cultivate our garden.", author: "Voltaire", category: "Philosopher" },
+        { id: "fv_379", text: "Judge a man by his questions rather than by his answers.", author: "Voltaire", category: "Philosopher" },
+        { id: "fv_380", text: "Appreciation is a wonderful thing. It makes what is excellent in others belong to us as well.", author: "Voltaire", category: "Philosopher" },
+        { id: "fv_381", text: "Dare to know!", author: "Immanuel Kant", category: "Philosopher" },
+        { id: "fv_382", text: "Science is organized knowledge. Wisdom is organized life.", author: "Immanuel Kant", category: "Philosopher" },
+        { id: "fv_383", text: "We are not rich by what we possess but by what we can do without.", author: "Immanuel Kant", category: "Philosopher" },
+        { id: "fv_384", text: "Happiness is not an ideal of reason, but of imagination.", author: "Immanuel Kant", category: "Philosopher" },
+        { id: "fv_385", text: "Freedom is the will to be responsible to ourselves.", author: "Friedrich Nietzsche", category: "Philosopher" },
+        { id: "fv_386", text: "Man is condemned to be free.", author: "Jean-Paul Sartre", category: "Philosopher" },
+        { id: "fv_387", text: "Life can only be understood backwards; but it must be lived forwards.", author: "S\u00f8ren Kierkegaard", category: "Philosopher" },
+        { id: "fv_388", text: "Anxiety is the dizziness of freedom.", author: "S\u00f8ren Kierkegaard", category: "Philosopher" },
+        { id: "fv_389", text: "Once you label me you negate me.", author: "S\u00f8ren Kierkegaard", category: "Philosopher" },
+        { id: "fv_390", text: "There are two ways to be fooled. One is to believe what isn't true; the other is to refuse to believe what is true.", author: "S\u00f8ren Kierkegaard", category: "Philosopher" },
+        { id: "fv_391", text: "The greater the difficulty, the more glory in surmounting it.", author: "Epicurus", category: "Philosopher" },
+        { id: "fv_392", text: "Do not spoil what you have by desiring what you have not.", author: "Epicurus", category: "Philosopher" },
+        { id: "fv_393", text: "Death does not concern us, because as long as we exist, death is not here.", author: "Epicurus", category: "Philosopher" },
+        { id: "fv_394", text: "It is folly for a man to pray to the gods for that which he has the power to obtain by himself.", author: "Epicurus", category: "Philosopher" },
+        { id: "fv_395", text: "He who says that the time for philosophy has not yet come or has passed is like someone who says that the time for happiness has not yet come or has passed.", author: "Epicurus", category: "Philosopher" },
+        { id: "fv_396", text: "Be who you are and say what you feel, because those who mind don't matter and those who matter don't mind.", author: "Bernard M. Baruch", category: "Thinker" },
+        { id: "fv_397", text: "What you do today can improve all your tomorrows.", author: "Ralph Marston", category: "Thinker" },
+        { id: "fv_398", text: "The secret to winning is constant, consistent management.", author: "Tom Landry", category: "Athlete" },
+        { id: "fv_399", text: "Quality is not an act, it is a habit.", author: "Aristotle", category: "Philosopher" },
+        { id: "fv_400", text: "A ship in harbor is safe, but that is not what ships are built for.", author: "John A. Shedd", category: "Thinker" },
+        { id: "fv_401", text: "The only limit to our realization of tomorrow will be our doubts of today.", author: "Franklin D. Roosevelt", category: "Thinker" },
+        { id: "fv_402", text: "Do the thing you fear to do and keep on doing it... that is the quickest and surest way ever yet discovered to conquer fear.", author: "Dale Carnegie", category: "Thinker" },
+        { id: "fv_403", text: "Inaction breeds doubt and fear. Action breeds confidence and courage.", author: "Dale Carnegie", category: "Thinker" },
+        { id: "fv_404", text: "Develop success from failures. Discouragement and failure are two of the surest stepping stones to success.", author: "Dale Carnegie", category: "Thinker" },
+        { id: "fv_405", text: "Don't be afraid of enemies who attack you. Be afraid of the friends who flatter you.", author: "Dale Carnegie", category: "Thinker" },
+        { id: "fv_406", text: "You have brains in your head. You have feet in your shoes. You can steer yourself any direction you choose.", author: "Dr. Seuss", category: "Thinker" },
+        { id: "fv_407", text: "If you want something you never had, you have to do something you've never done.", author: "Thomas Jefferson", category: "Thinker" },
+        { id: "fv_408", text: "Nothing can stop the man with the right mental attitude from achieving his goal.", author: "Thomas Jefferson", category: "Thinker" },
+        { id: "fv_409", text: "Determine never to be idle. No person will have occasion to complain of the want of time who never loses any.", author: "Thomas Jefferson", category: "Thinker" },
+        { id: "fv_410", text: "Honesty is the first chapter in the book of wisdom.", author: "Thomas Jefferson", category: "Thinker" },
+        { id: "fv_411", text: "I find that the harder I work, the more luck I seem to have.", author: "Thomas Jefferson", category: "Thinker" },
+        { id: "fv_412", text: "All our dreams can come true, if we have the courage to pursue them.", author: "Walt Disney", category: "Thinker" },
+        { id: "fv_413", text: "The way to get started is to quit talking and begin doing.", author: "Walt Disney", category: "Thinker" },
+        { id: "fv_414", text: "It's kind of fun to do the impossible.", author: "Walt Disney", category: "Thinker" },
+        { id: "fv_415", text: "Whether you think you can, or you think you can't - you're right.", author: "Henry Ford", category: "Thinker" },
+        { id: "fv_416", text: "Failure is simply the opportunity to begin again, this time more intelligently.", author: "Henry Ford", category: "Thinker" },
+        { id: "fv_417", text: "Quality means doing it right when no one is looking.", author: "Henry Ford", category: "Thinker" },
+        { id: "fv_418", text: "Nothing is particularly hard if you divide it into small jobs.", author: "Henry Ford", category: "Thinker" },
+        { id: "fv_419", text: "Chop your own wood and it will warm you twice.", author: "Henry Ford", category: "Thinker" },
+        { id: "fv_420", text: "I am the master of my fate, I am the captain of my soul.", author: "William Ernest Henley", category: "Poet" },
+        { id: "fv_421", text: "Fortune favors the bold.", author: "Virgil", category: "Poet" },
+        { id: "fv_422", text: "They can because they think they can.", author: "Virgil", category: "Poet" },
+        { id: "fv_423", text: "Love conquers all.", author: "Virgil", category: "Poet" },
+        { id: "fv_424", text: "Seize the day, put very little trust in tomorrow.", author: "Horace", category: "Poet" },
+        { id: "fv_425", text: "He who has begun is half done.", author: "Horace", category: "Poet" },
+        { id: "fv_426", text: "Rule your mind or it will rule you.", author: "Horace", category: "Poet" },
+        { id: "fv_427", text: "Adversity has the effect of eliciting talents which in prosperous circumstances would have lain dormant.", author: "Horace", category: "Poet" },
+        { id: "fv_428", text: "Nothing is more powerful than an idea whose time has come.", author: "Victor Hugo", category: "Thinker" },
+        { id: "fv_429", text: "He who opens a school door, closes a prison.", author: "Victor Hugo", category: "Thinker" },
+        { id: "fv_430", text: "Perseverance, secret of all triumphs.", author: "Victor Hugo", category: "Thinker" },
+        { id: "fv_431", text: "To conquer oneself is a greater task than conquering others.", author: "Gautama Buddha", category: "Philosopher" },
+        { id: "fv_432", text: "No one is a hero who does not conquer himself.", author: "Friedrich Nietzsche", category: "Philosopher" },
+        { id: "fv_433", text: "A brave man acknowledges the strength of others.", author: "Veronica Roth", category: "Thinker" },
+        { id: "fv_434", text: "Bran thought about it. 'Can a man still be brave if he's afraid?' 'That is the only time a man can be brave,' his father told him.", author: "George R. R. Martin", category: "Thinker" },
+        { id: "fv_435", text: "Knowledge is power.", author: "Francis Bacon", category: "Philosopher" },
+        { id: "fv_436", text: "A wise man will make more opportunities than he finds.", author: "Francis Bacon", category: "Philosopher" },
+        { id: "fv_437", text: "Reading maketh a full man; conference a ready man; and writing an exact man.", author: "Francis Bacon", category: "Philosopher" },
+        { id: "fv_438", text: "Imagination was given to man to compensate him for what he is not.", author: "Francis Bacon", category: "Philosopher" },
+        { id: "fv_439", text: "He that will not apply new remedies must expect new evils; for time is the greatest innovator.", author: "Francis Bacon", category: "Philosopher" },
+        { id: "fv_440", text: "We suffer not from the events in our lives, but from our judgment about them.", author: "Epictetus", category: "Stoic" },
+        { id: "fv_441", text: "Practice yourself, for heaven's sake, in little things; and thence proceed to greater.", author: "Epictetus", category: "Stoic" },
+        { id: "fv_442", text: "If you are distressed by anything external, the pain is not due to the thing itself, but to your estimate of it.", author: "Marcus Aurelius", category: "Stoic" },
+        { id: "fv_443", text: "The obstacle is the way.", author: "Marcus Aurelius", category: "Stoic" },
+        { id: "fv_444", text: "Concentrate every minute like a Roman\u2014like a man\u2014on doing what's in front of you with precise and genuine seriousness.", author: "Marcus Aurelius", category: "Stoic" },
+        { id: "fv_445", text: "Don't waste the rest of your time here worrying about other people.", author: "Marcus Aurelius", category: "Stoic" },
+        { id: "fv_446", text: "Think of yourself as dead. You have lived your life. Now, take what's left and live it properly.", author: "Marcus Aurelius", category: "Stoic" },
+        { id: "fv_447", text: "Loss is nothing else but change, and change is Nature's delight.", author: "Marcus Aurelius", category: "Stoic" },
+        { id: "fv_448", text: "You can commit injustice by doing nothing.", author: "Marcus Aurelius", category: "Stoic" },
+        { id: "fv_449", text: "True happiness is to understand your duties toward God and man.", author: "Seneca", category: "Stoic" },
+        { id: "fv_450", text: "It is not because things are difficult that we do not dare; it is because we do not dare that things are difficult.", author: "Seneca", category: "Stoic" },
+        { id: "fv_451", text: "Life is long if you know how to use it.", author: "Seneca", category: "Stoic" },
+        { id: "fv_452", text: "A gem cannot be polished without friction, nor a man perfected without trials.", author: "Seneca", category: "Stoic" },
+        { id: "fv_453", text: "Nothing is so bitter that a calm mind cannot find comfort in it.", author: "Seneca", category: "Stoic" },
+        { id: "fv_454", text: "We learn not in the school, but in life.", author: "Seneca", category: "Stoic" },
+        { id: "fv_455", text: "The whole future lies in uncertainty: live immediately.", author: "Seneca", category: "Stoic" },
+        { id: "fv_456", text: "He who postpones the hour of living rightly is like the rustic who waits for the river to run out before he crosses.", author: "Horace", category: "Poet" },
+        { id: "fv_457", text: "One day or day one. You decide.", author: "Paulo Coelho", category: "Thinker" },
+        { id: "fv_458", text: "When you want something, all the universe conspires in helping you to achieve it.", author: "Paulo Coelho", category: "Thinker" },
+        { id: "fv_459", text: "There is only one thing that makes a dream impossible to achieve: the fear of failure.", author: "Paulo Coelho", category: "Thinker" },
+        { id: "fv_460", text: "Be brave. Take risks. Nothing can substitute experience.", author: "Paulo Coelho", category: "Thinker" },
+        { id: "fv_461", text: "Don't let the noise of others' opinions drown out your own inner voice.", author: "Steve Jobs", category: "Thinker" },
+        { id: "fv_462", text: "What you seek is seeking you.", author: "Rumi", category: "Philosopher" },
+        { id: "fv_463", text: "Yesterday I was clever, so I wanted to change the world. Today I am wise, so I am changing myself.", author: "Rumi", category: "Philosopher" },
+        { id: "fv_464", text: "Do not be satisfied with the stories that come before you. Unfold your own myth.", author: "Rumi", category: "Philosopher" },
+        { id: "fv_465", text: "Ignore those that make you fearful and sad, that degrade you back towards disease and death.", author: "Rumi", category: "Philosopher" },
+        { id: "fv_466", text: "Raise your words, not voice. It is rain that grows flowers, not thunder.", author: "Rumi", category: "Philosopher" },
+        { id: "fv_467", text: "The wound is the place where the Light enters you.", author: "Rumi", category: "Philosopher" },
+        { id: "fv_468", text: "Stop acting so small. You are the universe in ecstatic motion.", author: "Rumi", category: "Philosopher" },
+        { id: "fv_469", text: "Set your life on fire. Seek those who fan your flames.", author: "Rumi", category: "Philosopher" },
+        { id: "fv_470", text: "You were born with wings, why prefer to crawl through life?", author: "Rumi", category: "Philosopher" },
+        { id: "fv_471", text: "Silence is the language of God, all else is poor translation.", author: "Rumi", category: "Philosopher" },
+        { id: "fv_472", text: "Be a lamp, or a lifeboat, or a ladder.", author: "Rumi", category: "Philosopher" },
+        { id: "fv_473", text: "Let yourself be silently drawn by the strange pull of what you really love.", author: "Rumi", category: "Philosopher" },
+        { id: "fv_474", text: "The art of knowing is knowing what to ignore.", author: "Rumi", category: "Philosopher" },
+        { id: "fv_475", text: "Never confuse movement with action.", author: "Ernest Hemingway", category: "Thinker" },
+        { id: "fv_476", text: "There is nothing noble in being superior to your fellow man; true nobility is being superior to your former self.", author: "Ernest Hemingway", category: "Thinker" },
+        { id: "fv_477", text: "The world breaks everyone, and afterward, many are strong at the broken places.", author: "Ernest Hemingway", category: "Thinker" },
+        { id: "fv_478", text: "Write hard and clear about what hurts.", author: "Ernest Hemingway", category: "Thinker" },
+        { id: "fv_479", text: "Courage is grace under pressure.", author: "Ernest Hemingway", category: "Thinker" },
+        { id: "fv_480", text: "To live is the rarest thing in the world. Most people exist, that is all.", author: "Oscar Wilde", category: "Thinker" },
+        { id: "fv_481", text: "Experience is simply the name we give our mistakes.", author: "Oscar Wilde", category: "Thinker" },
+        { id: "fv_482", text: "Be yourself; everyone else is already taken.", author: "Oscar Wilde", category: "Thinker" },
+        { id: "fv_483", text: "Man is least himself when he talks in his own person. Give him a mask, and he will tell you the truth.", author: "Oscar Wilde", category: "Thinker" },
+        { id: "fv_484", text: "You will never do anything in this world without courage. It is the greatest quality of the mind next to honor.", author: "Aristotle", category: "Philosopher" },
+        { id: "fv_485", text: "The energy of the mind is the essence of life.", author: "Aristotle", category: "Philosopher" },
+        { id: "fv_486", text: "Dignity does not consist in possessing honors, but in the consciousness that we deserve them.", author: "Aristotle", category: "Philosopher" },
+        { id: "fv_487", text: "Hope is a waking dream.", author: "Aristotle", category: "Philosopher" },
+        { id: "fv_488", text: "A friend to all is a friend to none.", author: "Aristotle", category: "Philosopher" },
+        { id: "fv_489", text: "In all things of nature there is something of the marvelous.", author: "Aristotle", category: "Philosopher" },
+        { id: "fv_490", text: "The ultimate value of life depends upon awareness and the power of contemplation rather than upon mere survival.", author: "Aristotle", category: "Philosopher" },
+        { id: "fv_491", text: "No great mind has ever existed without a touch of madness.", author: "Aristotle", category: "Philosopher" },
+        { id: "fv_492", text: "Time crumbles things; everything grows old under the power of Time and is forgotten through the lapse of Time.", author: "Aristotle", category: "Philosopher" },
+        { id: "fv_493", text: "Learning is not attained by chance, it must be sought for with ardor and attended to with diligence.", author: "Abigail Adams", category: "Thinker" },
+        { id: "fv_494", text: "If you want to go fast, go alone. If you want to go far, go together.", author: "African Proverb", category: "Proverb" },
+        { id: "fv_495", text: "Smooth seas do not make skillful sailors.", author: "African Proverb", category: "Proverb" },
+        { id: "fv_496", text: "Fall seven times, stand up eight.", author: "Japanese Proverb", category: "Proverb" },
+        { id: "fv_497", text: "Vision without action is a daydream. Action without vision is a nightmare.", author: "Japanese Proverb", category: "Proverb" },
+        { id: "fv_498", text: "The nail that sticks out gets hammered down.", author: "Japanese Proverb", category: "Proverb" },
+        { id: "fv_499", text: "A frog in a well does not know the great ocean.", author: "Japanese Proverb", category: "Proverb" },
+        { id: "fv_500", text: "Even monkeys fall from trees.", author: "Japanese Proverb", category: "Proverb" },
+        { id: "fv_501", text: "The best time to plant a tree was 20 years ago. The second best time is now.", author: "Chinese Proverb", category: "Proverb" },
+        { id: "fv_502", text: "A diamond with a flaw is worth more than a pebble without imperfections.", author: "Chinese Proverb", category: "Proverb" },
+        { id: "fv_503", text: "He who asks a question is a fool for five minutes; he who does not ask a question remains a fool forever.", author: "Chinese Proverb", category: "Proverb" },
+        { id: "fv_504", text: "Tension is who you think you should be. Relaxation is who you are.", author: "Chinese Proverb", category: "Proverb" },
+        { id: "fv_505", text: "A gem is not polished without rubbing, nor a man perfected without trials.", author: "Chinese Proverb", category: "Proverb" },
+        { id: "fv_506", text: "To learn to read is to light a fire; every syllable that is spelled out is a spark.", author: "Victor Hugo", category: "Thinker" },
+        { id: "fv_507", text: "Success is walking from failure to failure with no loss of enthusiasm.", author: "Winston Churchill", category: "Warrior" },
+        { id: "fv_508", text: "Kites rise highest against the wind - not with it.", author: "Winston Churchill", category: "Warrior" },
+        { id: "fv_509", text: "Continuous effort - not strength or intelligence - is the key to unlocking our potential.", author: "Winston Churchill", category: "Warrior" },
+        { id: "fv_510", text: "A pessimist sees the difficulty in every opportunity; an optimist sees the opportunity in every difficulty.", author: "Winston Churchill", category: "Warrior" },
+        { id: "fv_511", text: "The pessimist complains about the wind; the optimist expects it to change; the realist adjusts the sails.", author: "William Arthur Ward", category: "Thinker" },
+        { id: "fv_512", text: "Do not pray for easy lives. Pray to be stronger men.", author: "John F. Kennedy", category: "Thinker" },
+        { id: "fv_513", text: "Change is the law of life. And those who look only to the past or present are certain to miss the future.", author: "John F. Kennedy", category: "Thinker" },
+        { id: "fv_514", text: "Efforts and courage are not enough without purpose and direction.", author: "John F. Kennedy", category: "Thinker" },
+        { id: "fv_515", text: "Those who dare to fail miserably can achieve greatly.", author: "John F. Kennedy", category: "Thinker" },
+        { id: "fv_516", text: "Life is either a daring adventure or nothing at all.", author: "Helen Keller", category: "Thinker" },
+        { id: "fv_517", text: "Optimism is the faith that leads to achievement. Nothing can be done without hope and confidence.", author: "Helen Keller", category: "Thinker" },
+        { id: "fv_518", text: "Character cannot be developed in ease and quiet. Only through experience of trial and suffering can the soul be strengthened.", author: "Helen Keller", category: "Thinker" },
+        { id: "fv_519", text: "We can do anything we want to if we stick to it long enough.", author: "Helen Keller", category: "Thinker" },
+        { id: "fv_520", text: "Alone we can do so little; together we can do so much.", author: "Helen Keller", category: "Thinker" },
+        { id: "fv_521", text: "Keep your face always toward the sunshine\u2014and shadows will fall behind you.", author: "Walt Whitman", category: "Poet" },
+        { id: "fv_522", text: "I am large, I contain multitudes.", author: "Walt Whitman", category: "Poet" },
+        { id: "fv_523", text: "Be curious, not judgmental.", author: "Walt Whitman", category: "Poet" },
+        { id: "fv_524", text: "Do I contradict myself? Very well then I contradict myself.", author: "Walt Whitman", category: "Poet" },
+        { id: "fv_525", text: "If you want to know what a man's like, take a good look at how he treats his inferiors, not his equals.", author: "J. K. Rowling", category: "Thinker" },
+        { id: "fv_526", text: "It is our choices that show what we truly are, far more than our abilities.", author: "J. K. Rowling", category: "Thinker" },
+        { id: "fv_527", text: "Rock bottom became the solid foundation on which I rebuilt my life.", author: "J. K. Rowling", category: "Thinker" },
+        { id: "fv_528", text: "Everything you've ever wanted is on the other side of fear.", author: "George Addair", category: "Thinker" },
+        { id: "fv_529", text: "The mind is its own place, and in itself can make a heaven of hell, a hell of heaven.", author: "John Milton", category: "Poet" },
+        { id: "fv_530", text: "To be, or not to be, that is the question.", author: "William Shakespeare", category: "Poet" },
+        { id: "fv_531", text: "We know what we are, but know not what we may be.", author: "William Shakespeare", category: "Poet" },
+        { id: "fv_532", text: "Our doubts are traitors, and make us lose the good we oft might win, by fearing to attempt.", author: "William Shakespeare", category: "Poet" },
+        { id: "fv_533", text: "Some are born great, some achieve greatness, and some have greatness thrust upon them.", author: "William Shakespeare", category: "Poet" },
+        { id: "fv_534", text: "To thine own self be true.", author: "William Shakespeare", category: "Poet" },
+        { id: "fv_535", text: "There is nothing either good or bad, but thinking makes it so.", author: "William Shakespeare", category: "Poet" },
+        { id: "fv_536", text: "Hell is empty and all the devils are here.", author: "William Shakespeare", category: "Poet" },
+        { id: "fv_537", text: "The fault, dear Brutus, is not in our stars, but in ourselves.", author: "William Shakespeare", category: "Poet" },
+        { id: "fv_538", text: "Love all, trust a few, do wrong to none.", author: "William Shakespeare", category: "Poet" },
+        { id: "fv_539", text: "Better three hours too soon than a minute too late.", author: "William Shakespeare", category: "Poet" },
+        { id: "fv_540", text: "If you want to test a man's character, give him power.", author: "Abraham Lincoln", category: "Thinker" },
+        { id: "fv_541", text: "I destroy my enemies when I make them my friends.", author: "Abraham Lincoln", category: "Thinker" },
+        { id: "fv_542", text: "Nearly all men can stand adversity, but if you want to test a man's character, give him power.", author: "Abraham Lincoln", category: "Thinker" },
+        { id: "fv_543", text: "Whatever you are, be a good one.", author: "Abraham Lincoln", category: "Thinker" },
+        { id: "fv_544", text: "It is far better to be alone, than to be in bad company.", author: "George Washington", category: "Warrior" },
+        { id: "fv_545", text: "Associate yourself with men of good quality if you esteem your own reputation.", author: "George Washington", category: "Warrior" },
+        { id: "fv_546", text: "Discipline is the soul of an army. It makes small numbers formidable.", author: "George Washington", category: "Warrior" },
+        { id: "fv_547", text: "Happiness and moral duty are inseparably connected.", author: "George Washington", category: "Warrior" },
+        { id: "fv_548", text: "To be prepared for war is one of the most effective means of preserving peace.", author: "George Washington", category: "Warrior" },
+        { id: "fv_549", text: "Guard against the impostures of pretended patriotism.", author: "George Washington", category: "Warrior" },
+        { id: "fv_550", text: "You have a right to perform your prescribed duties, but you are not entitled to the fruits of your actions.", author: "Bhagavad Gita", category: "Philosopher" },
+        { id: "fv_551", text: "The soul is neither born, nor does it die.", author: "Bhagavad Gita", category: "Philosopher" },
+        { id: "fv_552", text: "A person can rise through the efforts of his own mind; or draw himself down, in the same manner.", author: "Bhagavad Gita", category: "Philosopher" },
+        { id: "fv_553", text: "For one who has conquered his mind, a mind is best of friends, but for one who has failed to do so, a mind is the greatest enemy.", author: "Bhagavad Gita", category: "Philosopher" },
+        { id: "fv_554", text: "Set thy heart upon thy work, but never on its reward.", author: "Bhagavad Gita", category: "Philosopher" },
+        { id: "fv_555", text: "Change is the law of the universe.", author: "Bhagavad Gita", category: "Philosopher" },
+        { id: "fv_556", text: "Man is made by his belief. As he believes, so he is.", author: "Bhagavad Gita", category: "Philosopher" },
+        { id: "fv_557", text: "There is neither this world, nor the world beyond, nor happiness for the one who doubts.", author: "Bhagavad Gita", category: "Philosopher" }
       ];
 
       var RESOLVE_QUOTES = [
@@ -989,7 +1529,7 @@
         }
         var todayKey = getTodayKey();
         if (dateKey >= LOCKED_START_DATE && dateKey < todayKey) {
-          return { side: 'maya', val: 4, auto: true };
+          return { side: 'maya', val: 10, auto: true };
         }
         return null;
       }
@@ -1178,19 +1718,15 @@
 
         renderPics();
 
-        // 7-day rolling Tug-of-War balance (silently, no label)
-        var wMom = 0, wMaya = 0;
-        for (var dOff = 6; dOff >= 0; dOff--) {
-          var dk = addDays(selectedDate, -dOff);
-          if (dk < LOCKED_START_DATE) continue;
-          var db = getBattleForDay(dk);
-          if (db) {
-            if (db.side === 'mom') wMom += db.val;
-            else if (db.side === 'maya') wMaya += db.val;
-          }
+        // Today Tug-of-War Bar (Clean, Clamped 15% - 85%)
+        var b = st.battle;
+        var currentVal = 0;
+        if (b) {
+          if (b.side === 'mom') currentVal = b.val;
+          else if (b.side === 'maya') currentVal = -b.val;
         }
-        var wSum = wMom + wMaya;
-        var momPct = wSum === 0 ? 50 : Math.max(15, Math.min(85, Math.round((wMom / wSum) * 100)));
+        var rawMomPct = 50 + (currentVal * 8.5);
+        var momPct = Math.max(15, Math.min(85, Math.round(rawMomPct)));
         var mayaPct = 100 - momPct;
 
         document.getElementById('arenaMayaBar').style.width = mayaPct + '%';
@@ -1198,13 +1734,6 @@
         document.getElementById('arenaMayaPct').textContent = mayaPct + '%';
         document.getElementById('arenaMomPct').textContent = momPct + '%';
 
-        // Badge & Buttons reflect the selected day's rating
-        var b = st.battle;
-        var currentVal = 0;
-        if (b) {
-          if (b.side === 'mom') currentVal = b.val;
-          else if (b.side === 'maya') currentVal = -b.val;
-        }
         var bBadge = document.getElementById('todayBattleBadge');
         if (b && b.side === 'mom') {
           bBadge.textContent = 'Mom +' + b.val;
@@ -1214,7 +1743,7 @@
           bBadge.className = 'px-2 py-0.5 rounded-full bg-red-100 text-red-800 text-[9px] font-black';
         } else {
           bBadge.textContent = '0 (Neutral)';
-          bBadge.className = 'px-2 py-0.5 rounded-full bg-white/90 text-slate-600 text-[9px] font-black border border-slate-200';
+          bBadge.className = 'px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[9px] font-black';
         }
 
         document.querySelectorAll('#unifiedBattleBtns [data-bval]').forEach(function (btn) {
@@ -1332,8 +1861,8 @@
         var trend = document.getElementById('statTrendPill');
         trend.textContent = delta >= 0 ? 'BULLISH' : 'BEARISH';
         trend.className = delta >= 0
-          ? 'px-2.5 py-1 rounded-full bg-blue-100 text-blue-700 text-[10px] font-black uppercase tracking-wider'
-          : 'px-2.5 py-1 rounded-full bg-rose-100 text-rose-700 text-[10px] font-black uppercase tracking-wider';
+          ? 'px-2.5 py-1 rounded-full bg-[#e8f1fd] text-[#2563eb] text-[10px] font-black uppercase tracking-wider'
+          : 'px-2.5 py-1 rounded-full bg-[#fef2f2] text-[#dc2626] text-[10px] font-black uppercase tracking-wider';
 
         document.getElementById('statATH').textContent = tl.ath.toLocaleString();
         document.getElementById('statATL').textContent = tl.atl.toLocaleString();
@@ -1486,7 +2015,7 @@
 
         document.getElementById('quotesFilteredCount').textContent = 'Showing ' + filtered.length + ' of ' + all.length + ' quotes';
         document.getElementById('quotesList').innerHTML = filtered.length
-          ? filtered.slice(0, 80).map(function (q) {
+          ? filtered.slice(0, 600).map(function (q) {
               var isSaved = saved.indexOf(q.id) !== -1;
               return '<div class="quote-card-grad p-3.5 flex items-start justify-between gap-3">'
                 + '<div class="space-y-2 min-w-0">'
@@ -1954,4 +2483,4 @@
     })();
   </script>
 </body>
-</html>
+</html> 
